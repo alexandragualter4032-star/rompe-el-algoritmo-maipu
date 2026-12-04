@@ -1,0 +1,3 @@
+/data/
+.env*
+supabase/.temp/

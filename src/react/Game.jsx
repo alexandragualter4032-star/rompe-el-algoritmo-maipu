@@ -250,7 +250,7 @@ export function Game({ role, initialProgress, student, debugLevel, enrollment, o
     if (finalLevel) {
       setModal({
         badge: '🏆 CAMPAÑA COMPLETADA', title: '¡Rompiste el algoritmo!',
-        body: '<p>Descubriste a las 12 artistas. El modo infinito ya está disponible en el menú.</p>',
+        body: `<p>Descubriste a las ${ARTISTS.length} artistas. El modo infinito ya está disponible en el menú.</p>`,
         buttonText: 'Volver al menú', onClose: showHome,
       });
     } else {
@@ -339,7 +339,7 @@ export function Game({ role, initialProgress, student, debugLevel, enrollment, o
     <header id="top-bar" className={`top-bar ${hudVisible ? '' : 'hidden'}`}>
       <div className="top-bar-left">
         <button className="icon-btn" type="button" onClick={showHome}>🏠 Menú</button>
-        <div className="level-badge"><span>{infiniteMode ? `♾️ Infinito #${infiniteStreak + 1}` : `Nivel ${artist.level}/12`}</span>
+        <div className="level-badge"><span>{infiniteMode ? `♾️ Infinito #${infiniteStreak + 1}` : `Nivel ${artist.level}/${ARTISTS.length}`}</span>
           <span className="hud-artist-name">{artist.name}</span></div>
       </div>
       <div className="top-bar-center"><div className="visibility-meter-wrap">
@@ -375,7 +375,7 @@ export function Game({ role, initialProgress, student, debugLevel, enrollment, o
             ▶ {progress.checkpoint ? `Retomar ${nextArtist.name}` : `Jugar nivel ${nextArtist.level}: ${nextArtist.name}`}
           </button>
           <button className="secondary-btn" type="button" onClick={() => { soundEngine.stopTrack(); setScreen('gallery'); }}>
-            Artistas descubiertas ({discovered.size}/12)
+            Artistas descubiertas ({discovered.size}/{ARTISTS.length})
           </button>
           {progress.campaignCompleted && <button className="infinite-btn unlocked" type="button" onClick={() => {
               setInfiniteMode(true); setInfiniteStreak(0); startInfiniteSong(Math.floor(Math.random() * ARTISTS.length));
@@ -385,7 +385,7 @@ export function Game({ role, initialProgress, student, debugLevel, enrollment, o
         <section className="campaign-strip" aria-labelledby="campaign-title">
           <div className="campaign-heading">
             <h2 id="campaign-title">Ruta de la campaña</h2>
-            <span className="campaign-count">{discovered.size} de 12 descubiertas</span>
+            <span className="campaign-count">{discovered.size} de {ARTISTS.length} descubiertas</span>
           </div>
           <p className="campaign-help">Las portadas bloqueadas se revelan al completar cada nivel.</p>
           <div className="level-chips">
@@ -411,7 +411,7 @@ export function Game({ role, initialProgress, student, debugLevel, enrollment, o
 
       {screen === 'gallery' && <div className="gallery-screen">
         <div className="gallery-header"><button className="secondary-btn" type="button" onClick={showHome}>⬅ Volver al menú</button>
-          <div><h2>🏆 Artistas descubiertas</h2><p>Has visibilizado <strong>{discovered.size} de 12</strong> artistas.</p></div></div>
+          <div><h2>🏆 Artistas descubiertas</h2><p>Has visibilizado <strong>{discovered.size} de {ARTISTS.length}</strong> artistas.</p></div></div>
         <div className="gallery-grid">{ARTISTS.map((item, index) => {
           const unlocked = discovered.has(item.id);
           return <div key={item.id} className={`gallery-card ${unlocked ? 'unlocked' : 'locked'}`}

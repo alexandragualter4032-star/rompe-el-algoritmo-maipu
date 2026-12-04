@@ -72,6 +72,7 @@ export function AdminPanel({ onDebug, onLogout }) {
   const [students, setStudents] = useState([]);
   const [joinCode, setJoinCode] = useState('');
   const [renewedCredential, setRenewedCredential] = useState(null);
+  const [copiedCredentialId, setCopiedCredentialId] = useState(null);
 
   // Formulario nuevo curso (máximo 30 días de acceso, 45 días para borrado definitivo)
   const [newAlias, setNewAlias] = useState('');
@@ -116,7 +117,7 @@ export function AdminPanel({ onDebug, onLogout }) {
     const header = [
       'Curso',
       'Usuario (alias inventado)',
-      'Niveles Completados (de 12)',
+      `Niveles Completados (de ${ARTISTS.length})`,
       'Campaña Completada',
       'Próximo Nivel / Retomar',
       'Visibilidad Total Acumulada',
@@ -281,6 +282,7 @@ export function AdminPanel({ onDebug, onLogout }) {
       const result = await api('/api/admin/students', 'DELETE');
       setNotice(`Se eliminaron ${result.deletedCount} cuentas de todos los cursos y sus datos asociados.`);
       setRenewedCredential(null);
+      setCopiedCredentialId(null);
       await refresh('');
     } catch (cause) {
       setError(cause.message);
@@ -296,6 +298,10 @@ export function AdminPanel({ onDebug, onLogout }) {
     setError('');
     try {
       await api(`/api/admin/students/${id}/${kind}`, 'POST', {});
+      if (renewedCredential?.id === id && ['revoke', 'reset', 'delete'].includes(kind)) {
+        setRenewedCredential(null);
+        setCopiedCredentialId(null);
+      }
       setNotice(
         kind === 'expire-sessions' ? 'Sesiones cerradas. La cuenta sigue activa.' :
         kind === 'revoke' ? 'Cuenta desactivada.' :
@@ -309,12 +315,13 @@ export function AdminPanel({ onDebug, onLogout }) {
   }
 
   async function resetPassword(item) {
-    if (!window.confirm(`¿Generar una nueva contraseña para ${item.username}? La anterior dejará de funcionar.`)) return;
+    if (!window.confirm(`¿Reponer la contraseña de ${item.username}? La anterior dejará de servir para iniciar sesión. La nueva se mostrará aquí una sola vez.`)) return;
     setBusy(true);
     setError('');
     try {
       const result = await api(`/api/admin/students/${item.id}/new-password`, 'POST', {});
       setRenewedCredential({ id: item.id, username: item.username, password: result.password });
+      setCopiedCredentialId(null);
       setNotice('Nueva contraseña lista. Muéstrala al estudiante en privado.');
     } catch (cause) {
       setError(cause.message);
@@ -323,7 +330,45 @@ export function AdminPanel({ onDebug, onLogout }) {
     }
   }
 
+  async function copyRenewedPassword() {
+    if (!renewedCredential) return;
+    try {
+      await navigator.clipboard.writeText(renewedCredential.password);
+      setCopiedCredentialId(renewedCredential.id);
+      setError('');
+    } catch {
+      setError('No se pudo copiar automáticamente. Selecciona la clave y cópiala manualmente.');
+    }
+  }
+
   const totalCompleted = visibleStudents.reduce((sum, student) => sum + student.progress.discoveredIds.length, 0);
+  const leaderboard = visibleStudents
+    .filter((student) => !student.revokedAt && student.expiresAt > Date.now())
+    .map((student) => {
+      const approvals = Object.values(student.progress.scores || {})
+        .map((score) => Number(score.approvalPct))
+        .filter((value) => Number.isFinite(value));
+      const displayName = student.username || student.label;
+      return {
+        id: student.id,
+        displayName,
+        completedLevels: student.progress.discoveredIds.length,
+        averageRhythmApproval: approvals.length
+          ? Math.round(approvals.reduce((sum, value) => sum + value, 0) / approvals.length)
+          : null,
+      };
+    })
+    .sort((a, b) => b.completedLevels - a.completedLevels
+      || (b.averageRhythmApproval ?? -1) - (a.averageRhythmApproval ?? -1)
+      || a.displayName.localeCompare(b.displayName, 'es'))
+    .map((student, index) => ({ ...student, rank: index + 1 }));
+
+  const renderLeaderboardRows = (rows) => rows.map((student) => <tr key={student.id}>
+    <td className="leaderboard-rank">{student.rank}</td>
+    <td>{student.displayName}</td>
+    <td>{student.completedLevels}/{ARTISTS.length}</td>
+    <td>{student.averageRhythmApproval === null ? '—' : `${student.averageRhythmApproval}%`}</td>
+  </tr>);
 
   return <div className="admin-shell">
     <header className="admin-header">
@@ -333,42 +378,132 @@ export function AdminPanel({ onDebug, onLogout }) {
     </header>
 
     <main className="admin-main">
+      {error && <p className="auth-error" role="alert">{error}</p>}
+      {notice && <p className="admin-notice" role="status">{notice}</p>}
+
+      <section className="admin-course-bar" aria-label="Curso seleccionado">
+        {currentCourse ? <>
+          <label>Curso activo
+            <select value={currentCourse.id} onChange={(event) => {
+              setSelectedCourseId(event.target.value);
+              setJoinCode('');
+              setRenewedCredential(null);
+              setCopiedCredentialId(null);
+            }}>
+              {courses.map((course) => <option key={course.id} value={course.id}>
+                {course.alias} ({course.saveMode === 'save_to_resume' ? 'Con guardado' : 'Sin guardado'})
+              </option>)}
+            </select>
+          </label>
+          <span className="admin-course-mode">{currentCourse.saveMode === 'save_to_resume' ? 'Guardado activo' : 'Práctica sin guardado'}</span>
+        </> : <p>Aún no hay cursos. Abre «Gestionar cursos» para crear uno.</p>}
+      </section>
+
       <section className="admin-stats" aria-label="Resumen">
         <div><strong>{visibleStudents.length}</strong><span>Cuentas creadas</span></div>
         <div><strong>{visibleStudents.filter((item) => !item.revokedAt && item.expiresAt > Date.now()).length}</strong><span>Cuentas vigentes</span></div>
         <div><strong>{totalCompleted}</strong><span>Niveles completados en total</span></div>
       </section>
 
-      <section className="admin-card" aria-labelledby="privacy-note-title">
-        <h2 id="privacy-note-title">Guía rápida para usar en clase</h2>
-        <ol className="teacher-quick-guide">
-          <li><strong>Elige cómo jugar.</strong> Para una sesión, usa el modo sin guardado: no crea cuentas y el avance se pierde al cerrar o recargar.</li>
-          <li><strong>Si continuarán otro día, activa el guardado.</strong> Comparte el enlace o código del curso. Cada estudiante crea un alias inventado y, después de superar el nivel 1, obtiene su contraseña para retomar.</li>
-          <li><strong>Prueba antes de la clase.</strong> Usa los controles de prueba de niveles para revisar preguntas, imágenes y audio.</li>
-          <li><strong>Al terminar, revisa las cuentas.</strong> Puedes borrar una cuenta o usar «Borrar todos los estudiantes» al final de la lista. La eliminación pide confirmación.</li>
-        </ol>
-        <p className="admin-hint">
-          Por privacidad, no pidas nombres, apellidos, iniciales, RUT, correo ni número de lista. Si necesitas relacionar un alias con un estudiante, conserva esa relación en privado fuera de la aplicación.
-        </p>
+      <section className="admin-card admin-leaderboard" aria-labelledby="leaderboard-title">
+        <div className="admin-table-heading">
+          <div>
+            <h2 id="leaderboard-title">Clasificación del curso</h2>
+            <p>Solo alias. Orden: niveles completados; luego aprobación media en ritmo y alias alfabético.</p>
+          </div>
+          <span className="leaderboard-count">{leaderboard.length} cuentas vigentes</span>
+        </div>
+        {leaderboard.length > 0 ? <>
+          <div className="admin-table-wrap leaderboard-table-wrap">
+            <table><thead><tr><th>Puesto</th><th>Alias</th><th>Niveles</th><th>Aprob. ritmo</th></tr></thead>
+              <tbody>{renderLeaderboardRows(leaderboard.slice(0, 5))}</tbody>
+            </table>
+          </div>
+          {leaderboard.length > 5 && <details className="leaderboard-more">
+            <summary>Ver clasificación completa ({leaderboard.length})</summary>
+            <div className="admin-table-wrap leaderboard-table-wrap">
+              <table><thead><tr><th>Puesto</th><th>Alias</th><th>Niveles</th><th>Aprob. ritmo</th></tr></thead>
+                <tbody>{renderLeaderboardRows(leaderboard.slice(5))}</tbody>
+              </table>
+            </div>
+          </details>}
+        </> : <p className="admin-empty">No hay cuentas vigentes en este curso todavía. La clasificación usa cuentas con guardado.</p>}
       </section>
 
-      {error && <p className="auth-error" role="alert">{error}</p>}
-      {notice && <p className="admin-notice" role="status">{notice}</p>}
+      <section className="admin-card admin-roster">
+        <div className="admin-table-heading">
+          <div>
+            <h2>Avance del curso {currentCourse ? `(${currentCourse.alias})` : ''}</h2>
+            <p>Descarga el informe antes del borrado automático. Si alguien olvida su clave, repónla desde su fila; la nueva se muestra aquí una sola vez.</p>
+          </div>
+          <div className="admin-table-actions">
+            <button type="button" className="secondary-btn" onClick={() => refresh('')}>Actualizar</button>
+            <button type="button" className="secondary-btn" onClick={() => downloadCsv(`avance-${currentCourse?.alias || 'curso'}.csv`, buildProgressReportRows())}>
+              Exportar CSV
+            </button>
+            <button type="button" className="secondary-btn" onClick={() => downloadExcelXml(`informe-${currentCourse?.alias || 'curso'}.xls`, currentCourse?.alias || 'Avance', buildProgressReportRows())}>
+              Descargar informe Excel (.xls)
+            </button>
+            <button type="button" className="danger-btn" disabled={busy || students.length === 0} onClick={handleDeleteAllStudents}>
+              Borrar todos los estudiantes ({students.length})
+            </button>
+          </div>
+        </div>
+        <div className="admin-table-wrap" tabIndex={0} aria-label="Tabla de avance del curso. Desplázate horizontalmente para ver todas las columnas.">
+          <p className="admin-table-scroll-hint">Desliza la tabla para ver las fechas y acciones.</p>
+          <table><thead><tr><th>Estudiante (pseudónimo)</th><th>Avance</th><th>Retomar</th><th>Vigencia / Borrado</th><th>Acciones</th></tr></thead>
+          <tbody>{visibleStudents.map((item) => {
+            const checkpoint = item.progress.checkpoint;
+            const status = item.revokedAt ? 'Desactivado' : item.expiresAt <= Date.now() ? 'Vencido' : `Vence ${date(item.expiresAt)}`;
+            return <tr key={item.id}>
+              <td><strong>{item.label}</strong><small>{item.username ? `Usuario: ${item.username} · ` : ''}#{item.id} · {item.activeSessions} sesión(es)</small></td>
+              <td>{item.progress.discoveredIds.length}/{ARTISTS.length} niveles</td>
+              <td>{checkpoint ? `${ARTISTS[checkpoint.levelIdx]?.name}: ${checkpoint.stage === 'questions' ? `pregunta ${Math.min(5, checkpoint.questionIndex + 1)}` : 'ritmo'}` : 'Sin partida pendiente'}</td>
+              <td>{status}{item.deleteAt ? ` · Borrado ${date(item.deleteAt)}` : ''}</td>
+              <td><div className="admin-row-actions">
+                <button type="button" onClick={() => action(item.id, 'expire-sessions')}>Cerrar sesiones</button>
+                <button type="button" onClick={() => action(item.id, 'reset')}>Reiniciar avance</button>
+                {item.username && !item.revokedAt && item.expiresAt > Date.now() && <button type="button" disabled={busy} onClick={() => resetPassword(item)}>Reponer contraseña</button>}
+                {!item.revokedAt && <button type="button" onClick={() => action(item.id, 'revoke')}>Desactivar cuenta</button>}
+                <button type="button" onClick={() => action(item.id, 'delete')}>Borrar cuenta</button>
+              </div>
+                {renewedCredential?.id === item.id && <div className="admin-reissued-credential" role="status">
+                  <p><strong>Clave nueva de {renewedCredential.username}</strong>. La anterior ya no sirve para iniciar sesión.</p>
+                  <code>{renewedCredential.password}</code>
+                  <div className="admin-row-actions">
+                    <button type="button" onClick={copyRenewedPassword}>{copiedCredentialId === item.id ? 'Copiada' : 'Copiar clave'}</button>
+                    <button type="button" onClick={() => { setRenewedCredential(null); setCopiedCredentialId(null); }}>Ocultar clave</button>
+                  </div>
+                  <small>No se guarda en texto legible. Anótala o entrégala en privado.</small>
+                </div>}
+              </td>
+            </tr>;
+          })}</tbody></table>
+          {visibleStudents.length === 0 && <p className="admin-empty">Aún no hay cuentas en este curso. Comparte el código del curso o usa el modo sin guardar.</p>}
+        </div>
+      </section>
 
-      <div className="admin-grid">
-        <section className="admin-card">
-          <h2>Curso activo y retención</h2>
+      <details className="admin-card admin-disclosure">
+        <summary>Guía de uso y privacidad en clase</summary>
+        <div className="admin-disclosure-body">
+          <h2 id="privacy-note-title">Guía rápida para usar en clase</h2>
+          <ol className="teacher-quick-guide">
+            <li><strong>Elige cómo jugar.</strong> Para una sesión, usa el modo sin guardado: no crea cuentas y el avance se pierde al cerrar o recargar.</li>
+            <li><strong>Si continuarán otro día, activa el guardado.</strong> Comparte el enlace o código del curso. Cada estudiante crea un alias inventado y, después de superar el nivel 1, obtiene su contraseña para retomar.</li>
+            <li><strong>Prueba antes de la clase.</strong> Usa los controles de prueba de niveles para revisar preguntas, imágenes y audio.</li>
+            <li><strong>Al terminar, revisa las cuentas.</strong> Puedes borrar una cuenta o usar «Borrar todos los estudiantes» al final de la lista. La eliminación pide confirmación.</li>
+          </ol>
+          <p className="admin-hint">
+            Por privacidad, no pidas nombres, apellidos, iniciales, RUT, correo ni número de lista. Si necesitas relacionar un alias con un estudiante, conserva esa relación en privado fuera de la aplicación.
+          </p>
+        </div>
+      </details>
+
+      <details className="admin-card admin-disclosure">
+        <summary>Gestionar cursos y retención</summary>
+        <div className="admin-disclosure-body">
           {courses.length > 0 && (
-            <div className="admin-form">
-              <label>Seleccionar curso
-                <select value={currentCourse?.id || ''} onChange={(e) => { setSelectedCourseId(e.target.value); setJoinCode(''); setRenewedCredential(null); }}>
-                  {courses.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.alias} ({c.saveMode === 'save_to_resume' ? 'Con guardado' : 'Sin guardado'})
-                    </option>
-                  ))}
-                </select>
-              </label>
+            <>
               {currentCourse && (
                 <div className="course-meta">
                   <p>
@@ -397,10 +532,10 @@ export function AdminPanel({ onDebug, onLogout }) {
                   {joinCode && <p className="admin-hint">Código de curso (se muestra ahora): <code>{joinCode}</code>. Compártelo solo con esta clase. Al crear otro, este dejará de servir.</p>}
                 </div>
               )}
-            </div>
+            </>
           )}
 
-          <hr style={{ margin: '1rem 0', opacity: 0.2 }} />
+          <hr className="admin-divider" />
           <h3>Crear nuevo curso</h3>
           <form onSubmit={handleCreateCourse} className="admin-form">
             <label>Alias organizativo (no es contraseña)
@@ -420,9 +555,12 @@ export function AdminPanel({ onDebug, onLogout }) {
             </label>
             <button className="secondary-btn" type="submit" disabled={busy || !newAlias.trim()}>Crear curso</button>
           </form>
-        </section>
+        </div>
+      </details>
 
-        <section className="admin-card">
+      <details className="admin-card admin-disclosure">
+        <summary>Probar niveles y depurar</summary>
+        <div className="admin-disclosure-body">
           <h2>Probar niveles</h2>
           <p>Abre cualquier nivel en modo de prueba. No modifica el progreso de estudiantes.</p>
           <label className="admin-select">Nivel
@@ -432,52 +570,13 @@ export function AdminPanel({ onDebug, onLogout }) {
           </label>
           <button className="primary-btn" type="button" onClick={() => onDebug(debugLevel)}>Probar nivel</button>
           <p className="admin-hint">Puedes volver al panel desde el menú del juego de prueba.</p>
-        </section>
-      </div>
-
-      <GameContentEditor />
-
-      <section className="admin-card">
-        <div className="admin-table-heading">
-          <div>
-            <h2>Avance del curso {currentCourse ? `(${currentCourse.alias})` : ''}</h2>
-            <p>Descarga el informe formativo antes de la fecha de borrado automático del curso.</p>
-          </div>
-          <div className="admin-table-actions">
-            <button type="button" className="secondary-btn" onClick={() => refresh('')}>Actualizar</button>
-            <button type="button" className="secondary-btn" onClick={() => downloadCsv(`avance-${currentCourse?.alias || 'curso'}.csv`, buildProgressReportRows())}>
-              Exportar CSV
-            </button>
-            <button type="button" className="secondary-btn" onClick={() => downloadExcelXml(`informe-${currentCourse?.alias || 'curso'}.xls`, currentCourse?.alias || 'Avance', buildProgressReportRows())}>
-              Descargar informe Excel (.xls)
-            </button>
-            <button type="button" className="danger-btn" disabled={busy || students.length === 0} onClick={handleDeleteAllStudents}>
-              Borrar todos los estudiantes ({students.length})
-            </button>
-          </div>
         </div>
-        <div className="admin-table-wrap" tabIndex={0} aria-label="Tabla de avance del curso. Desplázate horizontalmente para ver todas las columnas."><table><thead><tr><th>Estudiante (pseudónimo)</th><th>Avance</th><th>Retomar</th><th>Vigencia / Borrado</th><th>Acciones</th></tr></thead>
-          <tbody>{visibleStudents.map((item) => {
-            const checkpoint = item.progress.checkpoint;
-            const status = item.revokedAt ? 'Desactivado' : item.expiresAt <= Date.now() ? 'Vencido' : `Vence ${date(item.expiresAt)}`;
-            return <tr key={item.id}>
-              <td><strong>{item.label}</strong><small>{item.username ? `Usuario: ${item.username} · ` : ''}#{item.id} · {item.activeSessions} sesión(es)</small></td>
-              <td>{item.progress.discoveredIds.length}/12 niveles</td>
-              <td>{checkpoint ? `${ARTISTS[checkpoint.levelIdx]?.name}: ${checkpoint.stage === 'questions' ? `pregunta ${Math.min(5, checkpoint.questionIndex + 1)}` : 'ritmo'}` : 'Sin partida pendiente'}</td>
-              <td>{status}{item.deleteAt ? ` · Borrado ${date(item.deleteAt)}` : ''}</td>
-              <td><div className="admin-row-actions">
-                <button type="button" onClick={() => action(item.id, 'expire-sessions')}>Cerrar sesiones</button>
-                <button type="button" onClick={() => action(item.id, 'reset')}>Reiniciar avance</button>
-                {item.username && <button type="button" disabled={busy} onClick={() => resetPassword(item)}>Nueva contraseña</button>}
-                {!item.revokedAt && <button type="button" onClick={() => action(item.id, 'revoke')}>Desactivar cuenta</button>}
-                <button type="button" onClick={() => action(item.id, 'delete')}>Borrar cuenta</button>
-              </div></td>
-            </tr>;
-          })}</tbody></table>
-          {renewedCredential && <p className="admin-hint">Usuario {renewedCredential.username} · nueva contraseña: <code>{renewedCredential.password}</code>. Anótala y entrégala en privado; solo se muestra ahora.</p>}
-          {visibleStudents.length === 0 && <p className="admin-empty">Aún no hay cuentas en este curso. Comparte el código del curso o usa el modo sin guardar.</p>}
-        </div>
-      </section>
+      </details>
+
+      <details className="admin-card admin-disclosure admin-editor-disclosure">
+        <summary>Editar contenido del juego</summary>
+        <GameContentEditor />
+      </details>
     </main>
   </div>;
 }

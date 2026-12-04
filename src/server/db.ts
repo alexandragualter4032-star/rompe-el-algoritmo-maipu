@@ -292,6 +292,15 @@ async function getSqlite() {
   }
   db.exec('CREATE UNIQUE INDEX IF NOT EXISTS student_codes_course_username_idx ON student_codes(course_id, lower(username)) WHERE username IS NOT NULL');
   db.exec('CREATE UNIQUE INDEX IF NOT EXISTS student_codes_username_global_idx ON student_codes(lower(username)) WHERE username IS NOT NULL');
+  const sessionColumns = () => db.query('PRAGMA table_info(sessions)').all() as any[];
+  if (!sessionColumns().some((column) => column.name === 'course_id')) {
+    try {
+      db.exec('ALTER TABLE sessions ADD COLUMN course_id TEXT REFERENCES courses(id) ON DELETE CASCADE');
+    } catch (cause) {
+      // A concurrent local startup may have applied this additive migration first.
+      if (!sessionColumns().some((column) => column.name === 'course_id')) throw cause;
+    }
+  }
 
   // Crear curso inicial por defecto si no hay cursos
   const countRow = db.query('SELECT COUNT(*) AS total FROM courses').get() as any;

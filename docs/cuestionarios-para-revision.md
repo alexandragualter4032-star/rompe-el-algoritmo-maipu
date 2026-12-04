@@ -1,1209 +1,1026 @@
-# Cuestionarios: paquete para revisión de fuentes
+# Cuestionarios revisados: fuentes y texto
 
-> Handoff para revisar con otro agente. Este documento exporta el contenido actual del juego; no certifica que sus afirmaciones sean verdaderas.
+> Documento de apoyo para revisar los 12 niveles. Se mantiene el orden de las preguntas; la interfaz puede mezclar las alternativas. Cada afirmación factual incluye una fuente revisada; las preguntas de escucha indican el objetivo curricular que las respalda.
 
-## Instrucciones para la revisión
+## Criterios de revisión
 
-- Verificar cada afirmación biográfica o histórica con una fuente real. Priorizar entrevistas directas, sitios oficiales, créditos, premios o archivos institucionales.
-- No inventar atribuciones, cifras, citas ni fuentes. Si no se encuentra respaldo, marcar **Sin fuente verificable** y proponer eliminar o reformular la afirmación.
-- Para cada pregunta, dejar título de la fuente, tipo de fuente, URL y qué dato respalda. Añadir fuente al juego solo cuando se haya revisado la página.
-- Revisar los distractores: deben ser posibles y de longitud/tono similares a la respuesta correcta; evitar que la opción positiva sobre mujeres sea siempre la pista.
-- Mantener fijo el orden de las preguntas durante el nivel. El juego mezcla el orden de las alternativas al presentarlas.
-- Redactar para estudiantes de 12–13 años, con explicaciones breves y lenguaje claro.
+- Cinco preguntas por artista y cuatro alternativas por pregunta.
+- Se eliminaron cifras sin ficha de respaldo, declaraciones atribuidas sin entrevista y afirmaciones que no permiten una única respuesta.
+- Los ítems curriculares distinguen OA 01 (respuesta a la escucha) de OA 02 (elementos y procedimientos musicales); cada enlace apunta al objetivo concreto.
+- Las preguntas sobre recomendaciones se refieren a la documentación pública de Spotify, no a todas las plataformas.
+- Se buscaron alternativas plausibles y extensiones parecidas; la posición de la opción correcta se reparte en el código.
 
-## Observación técnica del contenido actual
+## Trazabilidad de fuentes
 
-- Exportado: 2026-11-27.
-- Artistas: 12; preguntas: 60.
-- El código actual no adjunta una fuente a las preguntas.
-- Los índices de respuesta correcta están guardados como A en el contenido fuente actual. En la partida las alternativas se mezclan, así que la letra visible cambia; sigue siendo necesario variar redacción, plausibilidad y extensión.
+- 52 preguntas enlazan a una página periodística, entrevista, plataforma u organismo que se abrió y revisó durante la auditoría.
+- Otras 8 preguntas enlazan a las fichas oficiales Mineduc de OA 01 y OA 02. La herramienta web no abrió esas fichas por timeout, pero los resultados de búsqueda oficiales mostraron el objetivo y sus descriptores; los enlaces quedan disponibles para una comprobación manual. No hay afirmaciones factuales de artista sin respaldo marcadas como pendientes.
+
+La respuesta correcta aparece marcada aquí para revisión editorial; no mostrar esta copia a estudiantes.
 
 ---
 
-## Nivel 1: AKRIILA
+## Nivel: AKRIILA
 
 ### 1. akrilla-1
 
-**Contexto**  
-AKRIILA (Fernanda Sepúlveda) creció en Maipú y desde su pieza empezó a mezclar trap, reggaetón y sonidos experimentales, demostrando que no hace falta venir de grandes estudios para sonar fuerte.
+**Contexto:** En 2024 AKRIILA publicó Epistolares. En una entrevista posterior habló del disco y de su universo artístico.
 
-**Pregunta**  
-¿Por qué es tan importante para la escena chilena que una referente como AKRIILA haya surgido desde Maipú?
+**Pregunta:** ¿Qué dato de Epistolares confirma la entrevista?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Porque demuestra que el talento urbano de comunas periféricas puede llegar a grandes escenarios sin perder su identidad.
-- B: Porque en Maipú está prohibido escuchar música pop internacional.
-- C: Porque solo los artistas de Maipú pueden subir canciones a plataformas digitales.
-- D: Porque Maipú tiene las únicas radios de trap del continente.
+**Alternativas:**
+- A. Es el segundo álbum de estudio de la artista.
+- B. Reúne canciones que había grabado en vivo.
+- C (correcta). Es el álbum de AKRIILA que publicó en 2024.
+- D. Incluye temas escritos para una película.
 
-**Retroalimentación actual**  
-¡Exacto! AKRIILA representa el orgullo de Maipú y abre camino para jóvenes de cualquier comuna.
+**Retroalimentación:** La entrevista identifica Epistolares como un disco de 2024 y conversa sobre su proyecto.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Rolling Stone en Español — AKRIILA: “Un proyecto que incomoda…” (2025)](https://es.rollingstone.com/akriila-un-proyecto-que-incomoda-es-mucho-mas-fascinante-que-uno-facil-de-digerir/)
 
 ### 2. akrilla-2
 
-**Contexto**  
-En entrevistas sobre el movimiento urbano chileno, AKRIILA ha comentado que al principio muchos dudaban de que una mujer pudiera producir o liderar un proyecto de trap oscuro y experimental sin depender de un hombre.
+**Contexto:** Rolling Stone describe el universo de AKRIILA como intenso, honesto y construido con distintas facetas.
 
-**Pregunta**  
-Según lo que ha vivido AKRIILA, ¿qué prejuicio de género enfrentan las mujeres en el género urbano?
+**Pregunta:** ¿Qué lectura se ajusta a esa descripción de su propuesta?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Se asume que solo pueden cantar coros suaves y no liderar ni producir sus propios proyectos.
-- B: Se les exige tocar guitarra acústica antes de grabar reggaetón.
-- C: Las plataformas borran automáticamente las voces femeninas de trap.
-- D: No pueden usar apodos artísticos en inglés.
+**Alternativas:**
+- A. Su repertorio se restringe a un único género urbano.
+- B. Su proyecto depende de interpretar canciones de otras artistas.
+- C. Su estética busca evitar cualquier cambio entre lanzamientos.
+- D (correcta). Su proyecto mezcla distintas facetas y desafía etiquetas.
 
-**Retroalimentación actual**  
-¡Muy bien! Muchas veces se subestima a las mujeres en roles de liderazgo y producción urbana.
+**Retroalimentación:** La nota destaca la dualidad y una propuesta que desafía etiquetas.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Rolling Stone en Español — AKRIILA: “Un proyecto que incomoda…” (2025)](https://es.rollingstone.com/akriila-un-proyecto-que-incomoda-es-mucho-mas-fascinante-que-uno-facil-de-digerir/)
 
 ### 3. akrilla-3
 
-**Contexto**  
-Los algoritmos de streaming suelen recomendar en automático las mismas 10 canciones comerciales de siempre, dejando ocultas propuestas frescas como las de AKRIILA.
+**Contexto:** Spotify indica que búsquedas, escuchas, saltos y canciones guardadas influyen en el perfil de gustos.
 
-**Pregunta**  
-¿Cómo afecta el algoritmo de las plataformas a artistas emergentes como AKRIILA?
+**Pregunta:** ¿Qué acción puede ayudar a que la plataforma entienda que quieres descubrir a AKRIILA?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Prioriza canciones virales de grandes sellos y reduce la visibilidad de propuestas nuevas o distintas.
-- B: Regala entradas a conciertos a quienes escuchan menos música.
-- C: Traduce todas las letras al inglés para que nadie las entienda.
-- D: Solo funciona los fines de semana para artistas chilenas.
+**Alternativas:**
+- A (correcta). Buscarla, escucharla y guardar sus canciones.
+- B. Abrir una playlist sin reproducir sus canciones.
+- C. Dejar siempre la misma lista sonando sin elegir temas.
+- D. Seguir una cuenta que no publica música.
 
-**Retroalimentación actual**  
-¡Correcto! El algoritmo premia lo que ya es masivo, dificultando descubrir voces nuevas.
+**Retroalimentación:** Spotify describe búsquedas, escuchas, saltos y guardados como señales del perfil de gustos.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Spotify Safety & Privacy Centre — Understanding recommendations](https://www.spotify.com/uk/safetyandprivacy/understanding-recommendations)
 
 ### 4. akrilla-4
 
-**Contexto**  
-En su disco "Epistolares", AKRIILA eligió letras muy personales y una estética propia, en vez de copiar la fórmula repetitiva de los hits virales de turno.
+**Contexto:** Epistolares es el disco de AKRIILA que la entrevista sitúa en 2024.
 
-**Pregunta**  
-¿Qué mensaje deja la apuesta artística de AKRIILA frente a la presión comercial?
+**Pregunta:** ¿Cuál dato sobre ese lanzamiento está respaldado por la entrevista?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Que ser auténtica y contar historias reales conecta más que seguir una receta viral.
-- B: Que todas las canciones deben durar exactamente 1 minuto.
-- C: Que es mejor no publicar discos completos en internet.
-- D: Que solo importa tener millones de seguidores antes de grabar.
+**Alternativas:**
+- A. El álbum Epistolares apareció en 2019.
+- B (correcta). El álbum Epistolares apareció en 2024.
+- C. El álbum Epistolares fue su primer concierto en vivo.
+- D. El álbum Epistolares reúne exclusivamente versiones de otros artistas.
 
-**Retroalimentación actual**  
-¡Así es! La autenticidad de AKRIILA la llevó incluso a festivales internacionales.
+**Retroalimentación:** La nota identifica Epistolares como un disco de 2024.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Rolling Stone en Español — AKRIILA: “Un proyecto que incomoda…” (2025)](https://es.rollingstone.com/akriila-un-proyecto-que-incomoda-es-mucho-mas-fascinante-que-uno-facil-de-digerir/)
 
 ### 5. akrilla-5
 
-**Contexto**  
-Cuando una persona busca "urbano chileno" en una app de música, las primeras listas oficiales suelen estar llenas casi exclusivamente de hombres.
+**Contexto:** El OA 02 de Música propone identificar elementos del lenguaje musical.
 
-**Pregunta**  
-¿Qué puedes hacer tú como oyente para ayudar a romper esa brecha en las plataformas?
+**Pregunta:** ¿Qué observación describe la textura de una canción de AKRIILA?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Buscar, guardar en playlists y compartir activamente a artistas mujeres como AKRIILA.
-- B: Dejar el celular en silencio todo el día.
-- C: Escuchar únicamente la lista "Top 10 Global" todos los días.
-- D: Bloquear todas las canciones que tengan menos de un millón de visitas.
+**Alternativas:**
+- A. Contar los pulsos para describir su organización rítmica.
+- B. Seguir si la melodía asciende o desciende durante el verso.
+- C (correcta). Notar qué sonidos se superponen y cuándo entran o salen.
+- D. Reconocer cuándo aumenta o disminuye la intensidad general.
 
-**Retroalimentación actual**  
-¡Bien! Tus reproducciones, guardados y recomendaciones entrenan al algoritmo a mostrar más diversidad.
+**Retroalimentación:** La textura permite observar cómo se organizan y superponen los sonidos.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Currículum Nacional — Música 7° básico, OA 02](https://www.curriculumnacional.cl/614/w3-article-70587.html)
 
 ---
 
-## Nivel 2: Princesa Alba
+## Nivel: Princesa Alba
 
 ### 1. princesaalba-1
 
-**Contexto**  
-Princesa Alba se hizo conocida en 2017 con un video grabado en el estadio de Colo-Colo. En vez de tener un gran sello detrás, ella misma impulsó su proyecto desde internet.
+**Contexto:** CNN Chile cuenta que “Mi only one” apareció en YouTube en 2017 con un video grabado afuera del Estadio Monumental.
 
-**Pregunta**  
-¿Qué demostró el inicio de la carrera de Princesa Alba en la música chilena?
+**Pregunta:** ¿Qué dato sobre el inicio de Princesa Alba confirma la entrevista?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Que una artista mujer puede usar el humor, el fútbol y la autogestión para abrirse paso sin pedir permiso.
-- B: Que es obligatorio ser futbolista profesional para cantar pop.
-- C: Que solo las grandes disqueras pueden grabar videoclips en Chile.
-- D: Que las redes sociales no sirven para difundir música nacional.
+**Alternativas:**
+- A. Su primer disco se publicó en 2017.
+- B. Su primer concierto fue en el Estadio Monumental.
+- C. Su primer videoclip fue una colaboración con Colo-Colo.
+- D (correcta). Su lanzamiento “Mi only one” apareció en 2017.
 
-**Retroalimentación actual**  
-¡Exacto! Princesa Alba transformó comentarios en impulso para crear su propio camino.
+**Retroalimentación:** La nota sitúa el lanzamiento de “Mi only one” en 2017 y el video afuera del estadio.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [CNN Chile — Princesa Alba: “Si me quiero vestir…”](https://www.cnnchile.com/lodijeronencnn/princesa-alba-si-me-quiero-vestir-con-escote-y-minifalda-es-decision-mia-no-puedo-separar-mi-yo-de-mi-cuerpo/)
 
 ### 2. princesaalba-2
 
-**Contexto**  
-Princesa Alba ha contado en entrevistas que al inicio recibió muchos comentarios burlándose de su voz y su aspecto, críticas que casi nunca se les hacen con tanta dureza a los cantantes hombres que recién parten.
+**Contexto:** En la entrevista, Princesa Alba relata que recibió comentarios sobre su cuerpo cuando publicó “Mi only one”.
 
-**Pregunta**  
-¿Qué desigualdad refleja esa experiencia que denunció Princesa Alba?
+**Pregunta:** ¿Qué crítica sobre la cobertura de artistas menciona ella?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Que a las mujeres en la música se les juzga mucho más por su apariencia y se les exige perfección desde el día uno.
-- B: Que a los hombres no les permiten grabar videoclips en estadios.
-- C: Que el pop urbano está prohibido en las radios chilenas.
-- D: Que las mujeres no pueden escribir sus propias canciones.
+**Alternativas:**
+- A (correcta). Se habló más de su cuerpo que de la música y la propuesta.
+- B. Que las cantantes no pueden escoger el vestuario de sus videos.
+- C. Que los medios hablan primero de los instrumentos que usan.
+- D. Que los artistas nuevos reciben críticas solo por el género musical.
 
-**Retroalimentación actual**  
-¡Correcto! La doble vara de exigencia hacia las mujeres es una brecha muy real en la industria.
+**Retroalimentación:** La artista relata comentarios sobre su cuerpo y una exigencia distinta hacia las mujeres.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [CNN Chile — Princesa Alba: “Si me quiero vestir…”](https://www.cnnchile.com/lodijeronencnn/princesa-alba-si-me-quiero-vestir-con-escote-y-minifalda-es-decision-mia-no-puedo-separar-mi-yo-de-mi-cuerpo/)
 
 ### 3. princesaalba-3
 
-**Contexto**  
-Muchas playlists de "Pop Latino" en streaming agrupan a artistas hombres arriba y dejan a pocas mujeres en los puestos finales.
+**Contexto:** La artista contó que al principio grababa en su pieza y después decidió ir a un estudio.
 
-**Pregunta**  
-¿Por qué es un problema que las listas editoriales muestren menos mujeres?
+**Pregunta:** ¿Qué cambio de método describe la entrevista?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Porque menos gente las descubre, reciben menos reproducciones y ganan menos ingresos por su trabajo.
-- B: Porque las canciones de mujeres pesan más megabytes en internet.
-- C: Porque el público joven no sabe usar buscadores.
-- D: Porque las plataformas cierran las cuentas con pocas canciones.
+**Alternativas:**
+- A. Grabó desde el comienzo en un estudio profesional.
+- B (correcta). Grabó en su pieza al comienzo y después pasó a un estudio.
+- C. Siguió trabajando en casa y nunca pasó al estudio.
+- D. Alternó entre estudios y presentaciones en vivo.
 
-**Retroalimentación actual**  
-¡Exacto! Estar visible en playlists define cuántas personas conocen a una artista.
+**Retroalimentación:** La entrevista contrasta sus primeras grabaciones en casa con su decisión posterior de ir al estudio.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [CNN Chile — Princesa Alba: “Si me quiero vestir…”](https://www.cnnchile.com/lodijeronencnn/princesa-alba-si-me-quiero-vestir-con-escote-y-minifalda-es-decision-mia-no-puedo-separar-mi-yo-de-mi-cuerpo/)
 
 ### 4. princesaalba-4
 
-**Contexto**  
-Con canciones como "Convéncete" y su disco "Besitos, cuídate", Princesa Alba pasó de ser subestimada en redes a llenar teatros y girar por otros países.
+**Contexto:** Spotify explica que las recomendaciones mezclan selección editorial y personalización basada en gustos.
 
-**Pregunta**  
-¿Cuál fue la clave de su crecimiento frente a quienes la criticaban al comienzo?
+**Pregunta:** ¿Cuál afirmación describe mejor cómo se construyen algunas recomendaciones?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Seguir trabajando, profesionalizar su propuesta y conectar con una comunidad fiel.
-- B: Cambiar su nombre a uno en japonés para engañar al algoritmo.
-- C: Dejar de cantar en español para sonar en radios de otro idioma.
-- D: Borrar todas sus canciones antiguas de internet.
+**Alternativas:**
+- A. Se ordenan igual para todas las personas y en todo momento.
+- B. Dependen solamente de la cantidad de seguidores del artista.
+- C (correcta). Puede combinar la selección editorial con gustos personales.
+- D. Las elige exclusivamente la persona que compuso la canción.
 
-**Retroalimentación actual**  
-¡Bien! La constancia y el apoyo de su comunidad hicieron crecer su proyecto.
+**Retroalimentación:** Spotify explica que existen listas editoriales y recomendaciones personalizadas.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Spotify Safety & Privacy Centre — Understanding recommendations](https://www.spotify.com/uk/safetyandprivacy/understanding-recommendations)
 
 ### 5. princesaalba-5
 
-**Contexto**  
-En festivales masivos en Chile, durante años el porcentaje de artistas mujeres en el cartel fue muy bajo comparado con el de hombres.
+**Contexto:** CNN Chile cuenta que el nombre artístico de Trinidad Riveros surgió de su afición futbolera y un blog de mujeres hinchas.
 
-**Pregunta**  
-¿Cómo ayuda el éxito de artistas como Princesa Alba a cambiar esos carteles?
+**Pregunta:** Según la entrevista, ¿de dónde nació el nombre Princesa Alba?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Demuestra que las mujeres convocan público masivo y merecen horarios principales.
-- B: Obliga a los festivales a eliminar los escenarios al aire libre.
-- C: Hace que los conciertos duren solamente 15 minutos.
-- D: Impide que participen bandas de rock en los eventos.
+**Alternativas:**
+- A. De un personaje que interpretó en su primer videoclip.
+- B. De una canción de pop que escuchaba en el colegio.
+- C. De un apodo que recibió al tocar en el Estadio Monumental.
+- D (correcta). Del fútbol y un blog de mujeres hinchas de Colo-Colo.
 
-**Retroalimentación actual**  
-¡Muy bien! Cada artista mujer en horario estelar abre la puerta para muchas más.
+**Retroalimentación:** La entrevista relaciona su nombre con Colo-Colo y un blog de mujeres hinchas.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [CNN Chile — Princesa Alba: “Si me quiero vestir…”](https://www.cnnchile.com/lodijeronencnn/princesa-alba-si-me-quiero-vestir-con-escote-y-minifalda-es-decision-mia-no-puedo-separar-mi-yo-de-mi-cuerpo/)
 
 ---
 
-## Nivel 3: Soulfia
+## Nivel: Soulfía
 
 ### 1. soulfia-1
 
-**Contexto**  
-Soulfia ganó el Premio Pulsar a Mejor Nueva Artista con su propuesta de R&B y pop urbano, un estilo donde pocas mujeres chilenas habían recibido tanta atención.
+**Contexto:** En 2022 BioBioChile informó que Génesis obtuvo una nominación a Mejor Nuevo Artista en los Premios Pulsar.
 
-**Pregunta**  
-¿Por qué fue tan significativo que Soulfia ganara ese reconocimiento?
+**Pregunta:** ¿Qué reconocimiento recibió Soulfía por Génesis según esa nota?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Porque visibilizó el R&B hecho por mujeres en Chile frente a géneros más dominados por hombres.
-- B: Porque fue el primer premio entregado por un robot de streaming.
-- C: Porque prohibió que otros estilos participaran en los premios.
-- D: Porque solo se entrega a canciones grabadas en vivo en un metro.
+**Alternativas:**
+- A. El premio a Álbum del Año en los Premios Pulsar.
+- B (correcta). Nominación a Mejor Nuevo Artista en Pulsar.
+- C. Una nominación al Grammy por Mejor Álbum Urbano.
+- D. El premio a Mejor Canción en los Premios Musa.
 
-**Retroalimentación actual**  
-¡Exacto! El R&B femenino chileno ganó un espacio enorme gracias a su trabajo.
+**Retroalimentación:** La entrevista de 2022 habla de una nominación Pulsar, no de un triunfo en esa categoría.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [BioBioChile — Soulfía y su nominación por Génesis (2022)](https://www.biobiochile.cl/biobiotv/programas/premios-pulsar/2022/05/23/amp/soulfia-y-su-nominacion-como-mejor-nuevo-artista-por-genesis-aqui-nace-mi-forma-de-componer.shtml)
 
 ### 2. soulfia-2
 
-**Contexto**  
-Soulfia ha señalado en conversaciones sobre la industria que las mujeres muchas veces deben demostrar el doble de esfuerzo para ser tomadas en serio como compositoras y no solo como "intérpretes bonitas".
+**Contexto:** La entrevista describe la música de Soulfía como una mezcla de sonidos urbanos, R&B, soul y pop.
 
-**Pregunta**  
-¿Qué busca visibilizar Soulfia con esa declaración?
+**Pregunta:** ¿Qué combinación de estilos se menciona en la nota?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Que las artistas mujeres también crean, componen y dirigen su música, no son solo una imagen.
-- B: Que las cantantes no deberían usar vestuario llamativo en el escenario.
-- C: Que componer canciones es imposible sin un sello multinacional.
-- D: Que el R&B no tiene letras ni mensajes propios.
+**Alternativas:**
+- A. Folk, cueca chilena, metal y música barroca.
+- B. Salsa, jazz tradicional, bolero y punk latino.
+- C (correcta). Fusión de sonidos urbanos, R&B, soul y pop.
+- D. Reggae, country, flamenco y música coral.
 
-**Retroalimentación actual**  
-¡Correcto! Reconocer la autoría y creatividad femenina es clave para la equidad.
+**Retroalimentación:** BioBioChile enumera esos cuatro elementos al presentar su propuesta.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [BioBioChile — Soulfía y su nominación por Génesis (2022)](https://www.biobiochile.cl/biobiotv/programas/premios-pulsar/2022/05/23/amp/soulfia-y-su-nominacion-como-mejor-nuevo-artista-por-genesis-aqui-nace-mi-forma-de-componer.shtml)
 
 ### 3. soulfia-3
 
-**Contexto**  
-Cuando escuchas una canción en streaming y termina, la función "Reproducción automática" suele poner canciones muy parecidas a lo más comercial.
+**Contexto:** Soulfía contó que Génesis se creó entre Chile y Argentina y que allí desarrolló su forma de componer.
 
-**Pregunta**  
-¿Qué pasa si dejamos siempre la "Reproducción automática" sin explorar por nuestra cuenta?
+**Pregunta:** ¿Qué proceso describe sobre la creación de Génesis?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: El algoritmo nos encierra en una burbuja con los mismos artistas populares de siempre.
-- B: Nuestro teléfono se queda sin batería en cinco minutos.
-- C: Las canciones independientes se borran de nuestra biblioteca.
-- D: El volumen baja automáticamente cuando canta una mujer.
+**Alternativas:**
+- A. Se grabó en un solo día como registro de un concierto.
+- B. Se compuso antes de que comenzara a cantar.
+- C. Se creó como banda sonora de una película argentina.
+- D (correcta). Se creó entre Chile y Argentina durante 2020.
 
-**Retroalimentación actual**  
-¡Bien! Salir de la burbuja del algoritmo nos permite conocer proyectos increíbles como Soulfia.
+**Retroalimentación:** La artista explica que las canciones se trabajaron en Chile y Argentina durante 2020.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [BioBioChile — Soulfía y su nominación por Génesis (2022)](https://www.biobiochile.cl/biobiotv/programas/premios-pulsar/2022/05/23/amp/soulfia-y-su-nominacion-como-mejor-nuevo-artista-por-genesis-aqui-nace-mi-forma-de-componer.shtml)
 
 ### 4. soulfia-4
 
-**Contexto**  
-En "Brujerías de Cantina", Soulfia mezcló sonidos urbanos con sensibilidad R&B y letras directas sobre emociones reales.
+**Contexto:** Spotify considera el género y otras características del contenido para encontrar música que pueda interesar a cada oyente.
 
-**Pregunta**  
-¿Por qué es valioso que existan referentes como Soulfia para estudiantes de 12 y 13 años?
+**Pregunta:** Si escuchas Soulfía y quieres explorar algo parecido, ¿qué podría usar Spotify?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Porque muestra que las mujeres pueden explorar distintos estilos y expresar sus ideas con fuerza propia.
-- B: Porque enseña a programar aplicaciones de música en cinco minutos.
-- C: Porque dice que solo el R&B es música verdadera.
-- D: Porque recomienda no escuchar música de otros países.
+**Alternativas:**
+- A (correcta). El género musical y el perfil de gustos del oyente.
+- B. Una lista idéntica para todos los usuarios.
+- C. El nombre del colegio donde estudias.
+- D. El orden alfabético de los títulos como único criterio.
 
-**Retroalimentación actual**  
-¡Así es! Tener referentes cercanos inspira a crear sin miedo.
+**Retroalimentación:** La plataforma declara que considera características del contenido y señales de gusto.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Spotify Safety & Privacy Centre — Understanding recommendations](https://www.spotify.com/uk/safetyandprivacy/understanding-recommendations)
 
 ### 5. soulfia-5
 
-**Contexto**  
-Muchos estudios sobre la industria musical muestran que menos del 20% de las personas acreditadas como productoras son mujeres.
+**Contexto:** El programa de Música de 7° básico distingue los objetivos OA 01, OA 02 y OA 07.
 
-**Pregunta**  
-¿Qué significa esta cifra para la música que escuchamos todos los días?
+**Pregunta:** ¿Qué pide específicamente el OA 01?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Que faltan más oportunidades y visibilidad para mujeres detrás de las consolas y la producción.
-- B: Que a las mujeres no les gusta usar computadores ni micrófonos.
-- C: Que el 80% de las canciones no tienen ningún productor.
-- D: Que las plataformas cobran más caro por canciones producidas por mujeres.
+**Alternativas:**
+- A. Identificar elementos musicales y procedimientos compositivos.
+- B (correcta). Expresar ideas y sensaciones que provoca la música escuchada.
+- C. Relacionar la música con su función y contexto social.
+- D. Describir patrones rítmicos y rasgos de instrumentación.
 
-**Retroalimentación actual**  
-¡Exacto! Abrir espacios en producción y composición hace la música más rica y justa.
+**Retroalimentación:** El OA 01 se centra en expresar respuestas e ideas surgidas de la escucha.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Currículum Nacional — Música 7° básico, OA 01](https://www.curriculumnacional.cl/614/w3-article-70586.html)
 
 ---
 
-## Nivel 4: Ana Tijoux
+## Nivel: Ana Tijoux
 
 ### 1. anatijoux-1
 
-**Contexto**  
-Ana Tijoux comenzó en el rap chileno en los años 90 con Makiza y luego construyó una carrera solista reconocida en todo el mundo.
+**Contexto:** La Tercera recuerda que 1977, publicado en 2009, fue el segundo trabajo solista de Ana Tijoux.
 
-**Pregunta**  
-¿Qué barrera histórica tuvo que enfrentar Ana Tijoux en el hip-hop de los años 90?
+**Pregunta:** ¿Qué dato sobre 1977 aporta la entrevista?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Un ambiente muy masculinizado donde pocas mujeres tenían espacio para tomar el micrófono.
-- B: La falta total de micrófonos en Santiago de Chile.
-- C: Que el rap solo podía cantarse en francés por ley.
-- D: Que las radios no tenían permiso para transmitir baterías.
+**Alternativas:**
+- A. Fue el primer álbum de Makiza, publicado en 1997.
+- B (correcta). Fue su segundo trabajo solista y apareció en 2009.
+- C. Fue una canción escrita para una serie de televisión.
+- D. Fue su primer disco en solitario, publicado en 2014.
 
-**Retroalimentación actual**  
-¡Correcto! Ana Tijoux abrió camino en una escena donde casi todos eran hombres.
+**Retroalimentación:** La nota identifica 1977 como su segundo título solista y lo fecha en 2009.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [La Tercera — Ana Tijoux: “Que me den más espacio afuera…”](https://www.latercera.com/diario-impreso/ana-tijoux-que-me-den-mas-espacio-afuera-que-aca-lo-encuentro-ironico/)
 
 ### 2. anatijoux-2
 
-**Contexto**  
-Ana Tijoux ha dicho en múltiples entrevistas que las mujeres en la música "siempre tenemos que validar el doble lo que hacemos" y ha criticado que los medios hablen más de la ropa o la edad de una artista que de su música.
+**Contexto:** Ana Tijoux contó que algunas radios rechazaron 1977 por considerarlo demasiado hip-hop o demasiado indie.
 
-**Pregunta**  
-¿Qué denuncia Ana Tijoux con estas palabras?
+**Pregunta:** ¿Qué obstáculo para difundir música aparece en ese relato?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: El machismo de la industria y la prensa, que evalúa a las mujeres con exigencias distintas a las de los hombres.
-- B: Que los conciertos deberían hacerse sin público para evitar críticas.
-- C: Que los periodistas no saben escribir sobre historia.
-- D: Que el rap no debería sonar en televisión.
+**Alternativas:**
+- A. Algunas emisoras preferían formatos más cercanos al pop radial.
+- B. La programación dependía de acuerdos con compañías discográficas.
+- C (correcta). Algunas radios descartaban el disco por su etiqueta de género.
+- D. Las radios no siempre incluían producciones independientes.
 
-**Retroalimentación actual**  
-¡Muy bien! Juzgar el físico en vez de la obra artística es una forma clara de sesgo de género.
+**Retroalimentación:** La entrevista menciona esas respuestas de radios y su cuestionamiento de sus criterios.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [La Tercera — Ana Tijoux: “Que me den más espacio afuera…”](https://www.latercera.com/diario-impreso/ana-tijoux-que-me-den-mas-espacio-afuera-que-aca-lo-encuentro-ironico/)
 
 ### 3. anatijoux-3
 
-**Contexto**  
-Su canción "1977" se volvió un clásico mundial e incluso apareció en series famosas, a pesar de tener una letra íntima y nada comercial.
+**Contexto:** La artista señaló que las radios y los diarios no deberían definir por sí solos lo que la gente escucha.
 
-**Pregunta**  
-¿Qué nos enseña el éxito de "1977" frente a la lógica de los algoritmos actuales?
+**Pregunta:** ¿Qué idea expresa esa reflexión?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Que una canción honesta y con identidad propia puede trascender aunque no siga la moda viral.
-- B: Que todas las canciones deben llevar un año en el título para triunfar.
-- C: Que solo las series de televisión pueden descubrir artistas.
-- D: Que el hip-hop solo funciona si dura más de 10 minutos.
+**Alternativas:**
+- A. Las radios determinan exactamente qué música escucha cada persona.
+- B. Los diarios deberían seleccionar todos los discos escolares.
+- C. La música deja de existir si no suena en radio.
+- D (correcta). El público también puede descubrir música por otras vías.
 
-**Retroalimentación actual**  
-¡Exacto! La calidad y la verdad artística logran cruzar fronteras.
+**Retroalimentación:** La Tercera recoge su comentario de que los medios no definen todo lo que la gente escucha.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [La Tercera — Ana Tijoux: “Que me den más espacio afuera…”](https://www.latercera.com/diario-impreso/ana-tijoux-que-me-den-mas-espacio-afuera-que-aca-lo-encuentro-ironico/)
 
 ### 4. anatijoux-4
 
-**Contexto**  
-En sus letras, Ana Tijoux suele hablar de desigualdad, memoria y derechos sociales, temas que a veces los algoritmos promocionan menos que las canciones de fiesta.
+**Contexto:** Spotify distingue acciones que forman el perfil de gustos de datos como edad, idioma o dispositivo.
 
-**Pregunta**  
-¿Por qué los sistemas de recomendación suelen mostrar menos canciones con contenido social?
+**Pregunta:** ¿Qué conjunto enumera como interacciones con música?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Porque priorizan contenido ligero y rápido de consumir para mantener anuncios y reproducciones constantes.
-- B: Porque las canciones con mensaje social están prohibidas en internet.
-- C: Porque los algoritmos solo entienden canciones instrumentales sin voz.
-- D: Porque las letras largas ocupan demasiado espacio en la nube.
+**Alternativas:**
+- A (correcta). Buscar, escuchar, saltar o guardar canciones.
+- B. Seguir artistas e indicar edad o idioma.
+- C. Usar la app desde distintos dispositivos y lugares.
+- D. Elegir listas editoriales y compartirlas con amistades.
 
-**Retroalimentación actual**  
-¡Bien! Los algoritmos optimizan clics rápidos, no necesariamente profundidad o diversidad.
+**Retroalimentación:** Spotify lista búsquedas, escuchas, saltos y guardados como señales del perfil de gusto.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Spotify Safety & Privacy Centre — Understanding recommendations](https://www.spotify.com/uk/safetyandprivacy/understanding-recommendations)
 
 ### 5. anatijoux-5
 
-**Contexto**  
-Hoy en día, muchas raperas jóvenes de Chile y Latinoamérica citan a Ana Tijoux como su mayor inspiración.
+**Contexto:** Ana Tijoux contó que algunas radios describieron 1977 como demasiado hip-hop o demasiado indie.
 
-**Pregunta**  
-¿Por qué es fundamental conocer a pioneras como Ana Tijoux?
+**Pregunta:** ¿Qué explicación recuerda que dieron algunas radios?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Para entender que el lugar que hoy ocupan las mujeres en el urbano costó esfuerzo y valentía.
-- B: Para copiar exactamente sus mismas rimas sin cambiar ninguna palabra.
-- C: Para dejar de escuchar a artistas nuevas de menos de 25 años.
-- D: Para demostrar que el rap nació en el año 2020.
+**Alternativas:**
+- A. Que las letras eran demasiado extensas para su programación.
+- B (correcta). Algunas la encontraban demasiado hip-hop; otras, demasiado indie.
+- C. Que debía grabar las canciones en inglés para emitirlas.
+- D. Que necesitaba sumar instrumentos acústicos al álbum.
 
-**Retroalimentación actual**  
-¡Exacto! Conocer la historia nos ayuda a valorar a quienes abrieron las puertas.
+**Retroalimentación:** La entrevista de La Tercera registra ambos comentarios sobre 1977.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [La Tercera — Ana Tijoux: “Que me den más espacio afuera…”](https://www.latercera.com/diario-impreso/ana-tijoux-que-me-den-mas-espacio-afuera-que-aca-lo-encuentro-ironico/)
 
 ---
 
-## Nivel 5: Javiera Mena
+## Nivel: Javiera Mena
 
 ### 1. javieramena-1
 
-**Contexto**  
-Javiera Mena grabó sus primeras canciones en su casa usando su computador cuando casi nadie en Chile hacía electropop independiente.
+**Contexto:** Javiera Mena recordó el lugar que tuvo Esquemas Juveniles en el desarrollo del electropop chileno.
 
-**Pregunta**  
-¿Qué demostró Javiera Mena al producir su propia música desde su pieza?
+**Pregunta:** ¿Qué estilo asocia la entrevista con su propuesta?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Que las mujeres pueden liderar la producción electrónica sin depender de grandes estudios.
-- B: Que los sintetizadores solo funcionan si se graban en la playa.
-- C: Que el electropop no necesita melodías ni voces.
-- D: Que es imposible hacer música en Chile sin viajar a Europa.
+**Alternativas:**
+- A. Pop acústico con elementos folclóricos y melodías tradicionales.
+- B (correcta). Una propuesta de electropop y experimentación electrónica.
+- C. Rock alternativo con arreglos de cuerdas y guitarras.
+- D. Pop de baile con guitarras eléctricas y percusión.
 
-**Retroalimentación actual**  
-¡Correcto! Su autogestión inspiró a toda una generación de músicas independientes.
+**Retroalimentación:** La entrevista presenta a Mena como figura del electropop y revisita el disco debut.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Rolling Stone en Español — Javiera Mena sobre Esquemas Juveniles (2026)](https://es.rollingstone.com/esto-es-algo-mucho-mas-grande-que-un-disco-javiera-mena-sobre-esquemas-juveniles/)
 
 ### 2. javieramena-2
 
-**Contexto**  
-Javiera Mena ha comentado que durante años en los festivales y giras casi todo el equipo técnico —sonidistas, iluminadores, productores— eran hombres, y que costaba mucho que valoraran a una mujer dando indicaciones técnicas.
+**Contexto:** La entrevista de Rolling Stone revisa Esquemas Juveniles a veinte años de su lanzamiento.
 
-**Pregunta**  
-¿Qué problema muestra esta experiencia de Javiera Mena?
+**Pregunta:** ¿Qué relación temporal plantea la nota?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: La brecha de género en los roles técnicos y de liderazgo dentro de la música en vivo.
-- B: Que las luces de neón consumen demasiada electricidad en los conciertos.
-- C: Que los micrófonos inalámbricos solo funcionan en espacios cerrados.
-- D: Que las bandas de rock no usan equipo técnico en sus shows.
+**Alternativas:**
+- A. El álbum fue publicado en 2026 por primera vez.
+- B. El disco se lanzó veinte años después de Mena.
+- C (correcta). El álbum debut cumple veinte años durante 2026.
+- D. La artista cumple veinte años de carrera en 2036.
 
-**Retroalimentación actual**  
-¡Muy bien! La brecha no está solo sobre el escenario, también detrás de él.
+**Retroalimentación:** La publicación de octubre de 2026 habla del vigésimo aniversario del debut.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Rolling Stone en Español — Javiera Mena sobre Esquemas Juveniles (2026)](https://es.rollingstone.com/esto-es-algo-mucho-mas-grande-que-un-disco-javiera-mena-sobre-esquemas-juveniles/)
 
 ### 3. javieramena-3
 
-**Contexto**  
-En las plataformas digitales, cuando buscas "música electrónica", la mayoría de recomendaciones iniciales son DJs hombres europeos o estadounidenses.
+**Contexto:** Algunas recomendaciones se basan en editores; otras se personalizan según los gustos de cada oyente.
 
-**Pregunta**  
-¿Qué doble sesgo ocurre en ese ejemplo?
+**Pregunta:** ¿Por qué dos estudiantes podrían recibir recomendaciones distintas?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Se invisibiliza tanto a las mujeres como a las artistas latinoamericanas del género.
-- B: Se borran las canciones que tienen título en español.
-- C: Solo se reproducen canciones grabadas antes de 1980.
-- D: Las plataformas cobran doble suscripción por escuchar música chilena.
+**Alternativas:**
+- A. La plataforma solo muestra artistas del país de cada estudiante.
+- B. La lista cambia según el color del teléfono.
+- C. Las recomendaciones son elegidas al azar sin señales de uso.
+- D (correcta). Sus perfiles de escucha e intereses pueden ser diferentes.
 
-**Retroalimentación actual**  
-¡Exacto! Género y territorio muchas veces quedan relegados por el algoritmo global.
+**Retroalimentación:** Spotify distingue curaduría editorial de recomendaciones personalizadas.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Spotify Safety & Privacy Centre — Understanding recommendations](https://www.spotify.com/uk/safetyandprivacy/understanding-recommendations)
 
 ### 4. javieramena-4
 
-**Contexto**  
-Su álbum "Mena" fue elegido por medios internacionales como uno de los mejores discos en español de su década, sin tener detrás una campaña millonaria.
+**Contexto:** El OA 02 plantea reconocer elementos del lenguaje musical en la escucha.
 
-**Pregunta**  
-¿Qué factor fue decisivo para que "Mena" llegara tan lejos?
+**Pregunta:** ¿Cuál observación se enfoca específicamente en la textura sonora?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: El boca a boca entre oyentes y la originalidad de su sonido.
-- B: Pagar anuncios en todos los partidos de fútbol del mundo.
-- C: Regalar un teclado con cada descarga digital.
-- D: Cambiar el estilo a balada acústica a última hora.
+**Alternativas:**
+- A (correcta). Oír qué capas suenan juntas y cuándo entra o sale cada una.
+- B. Marcar el pulso y contar cuántos tiempos tiene cada compás.
+- C. Seguir la melodía para identificar notas agudas y graves.
+- D. Describir si aumenta o disminuye la intensidad del sonido.
 
-**Retroalimentación actual**  
-¡Bien! La recomendación real entre personas sigue siendo más poderosa que un algoritmo.
+**Retroalimentación:** La textura se observa en las capas que suenan juntas y sus entradas.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Currículum Nacional — Música 7° básico, OA 02](https://www.curriculumnacional.cl/614/w3-article-70587.html)
 
 ### 5. javieramena-5
 
-**Contexto**  
-Javiera Mena también ha visibilizado abiertamente temáticas LGBTQ+ en el pop chileno, algo poco común cuando empezó.
+**Contexto:** Javiera Mena contó que al crear Esquemas Juveniles usaba sintetizadores virtuales porque no podía comprar equipos físicos.
 
-**Pregunta**  
-¿Por qué suma valor la diversidad de voces en la música pop?
+**Pregunta:** ¿Qué herramientas usaba en ese momento?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Porque permite que más jóvenes se sientan representados y escuchados tal como son.
-- B: Porque hace que todas las canciones suenen exactamente iguales.
-- C: Porque obliga a cerrar las radios tradicionales.
-- D: Porque reduce la duración de los festivales de verano.
+**Alternativas:**
+- A. Sintetizadores analógicos y una caja de ritmos física.
+- B (correcta). Sintetizadores virtuales en FruityLoops; no podía comprar equipos físicos.
+- C. Instrumentos acústicos grabados en una sala de ensayo.
+- D. Samplers de hardware y una consola de mezcla profesional.
 
-**Retroalimentación actual**  
-¡Exacto! La representación abre espacios más libres y respetuosos para todas y todos.
+**Retroalimentación:** La entrevista explica que aprendió con sintetizadores virtuales y FruityLoops.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Rolling Stone en Español — Javiera Mena sobre Esquemas Juveniles (2026)](https://es.rollingstone.com/esto-es-algo-mucho-mas-grande-que-un-disco-javiera-mena-sobre-esquemas-juveniles/)
 
 ---
 
-## Nivel 6: Francisca Valenzuela
+## Nivel: Francisca Valenzuela
 
 ### 1. franciscavalenzuela-1
 
-**Contexto**  
-Además de su carrera musical, Francisca Valenzuela fundó el festival y plataforma "Ruidosa", dedicado a impulsar a mujeres y disidencias en la música.
+**Contexto:** Francisca Valenzuela creó Ruidosa, una plataforma y festival musical para incentivar la participación de mujeres y diversidades.
 
-**Pregunta**  
-¿Por qué decidió Francisca Valenzuela crear Ruidosa?
+**Pregunta:** ¿Qué objetivo atribuye la nota a Ruidosa?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Para visibilizar y corregir la enorme falta de mujeres en los carteles de festivales y en la industria.
-- B: Para prohibir que los hombres toquen guitarra eléctrica en Chile.
-- C: Para vender entradas más caras que los conciertos internacionales.
-- D: Para reemplazar la música en vivo por transmisiones de radio.
+**Alternativas:**
+- A. Formar una red de salas dedicada únicamente a rock clásico.
+- B. Crear un ranking anual de canciones según sus reproducciones.
+- C. Reunir sellos independientes para distribuir discos en México.
+- D (correcta). Impulsar más participación de mujeres y diversidades en la música.
 
-**Retroalimentación actual**  
-¡Exacto! Ruidosa nació de investigar cifras reales y actuar para cambiarlas.
+**Retroalimentación:** The Clinic identifica Ruidosa como plataforma y festival creado con ese propósito.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [The Clinic — Francisca Valenzuela y la discriminación a mujeres en la música (2023)](https://www.theclinic.cl/2023/10/04/francisca-valenzuela-entrevista-dos-en-la-ciudad-the-clinic/)
 
 ### 2. franciscavalenzuela-2
 
-**Contexto**  
-Francisca Valenzuela ha declarado públicamente: "Cuando mirábamos los carteles de festivales latinoamericanos, menos del 15% eran proyectos liderados por mujeres, y nos decían que no había suficientes artistas mujeres".
+**Contexto:** Valenzuela relató que un festival le dijo que reservaba dos espacios para mujeres y los demás para “artistas”.
 
-**Pregunta**  
-¿Qué demostró el trabajo de Francisca Valenzuela frente a esa excusa?
+**Pregunta:** ¿Qué sesgo muestra esa forma de presentar una programación?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Que sí había muchísimas artistas talentosas, pero los programadores y medios no las buscaban ni invitaban.
-- B: Que en Latinoamérica solo existían diez cantantes mujeres.
-- C: Que los festivales no tenían escenarios suficientes para más bandas.
-- D: Que el público prefería conciertos sin cantantes.
+**Alternativas:**
+- A (correcta). Separar a mujeres del resto de artistas en la programación.
+- B. Dar prioridad a proyectos nuevos frente a nombres conocidos.
+- C. Separar las actuaciones por duración y formato musical.
+- D. Elegir artistas según el tamaño del escenario disponible.
 
-**Retroalimentación actual**  
-¡Muy bien! El problema nunca fue falta de talento, sino falta de oportunidades y visibilidad.
+**Retroalimentación:** La artista relata directamente esa frase y la califica como una visión reductiva.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [The Clinic — Francisca Valenzuela y la discriminación a mujeres en la música (2023)](https://www.theclinic.cl/2023/10/04/francisca-valenzuela-entrevista-dos-en-la-ciudad-the-clinic/)
 
 ### 3. franciscavalenzuela-3
 
-**Contexto**  
-Los estudios de Ruidosa también analizaron listas de reproducción y rankings radiales, encontrando una fuerte mayoría masculina.
+**Contexto:** La nota dice que Adentro (2023) fue producido por Francisca Valenzuela y Francisco Victoria.
 
-**Pregunta**  
-¿Cómo influye esto en lo que escuchan los estudiantes en su día a día?
+**Pregunta:** ¿Quiénes produjeron el álbum según la nota?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Si las listas muestran casi puros hombres, creemos erróneamente que casi no hay mujeres haciendo música.
-- B: Hace que los audífonos se dañen más rápido.
-- C: Obliga a escuchar únicamente música clásica en el colegio.
-- D: Impide crear playlists personalizadas en el teléfono.
+**Alternativas:**
+- A. Francisca Valenzuela y Ana Tijoux.
+- B (correcta). Francisca Valenzuela y Francisco Victoria.
+- C. Francisco Victoria y Javiera Mena.
+- D. Francisca Valenzuela y un equipo de Ruidosa.
 
-**Retroalimentación actual**  
-¡Correcto! Lo que no se muestra parece no existir, por eso es clave ampliar lo que escuchamos.
+**Retroalimentación:** The Clinic identifica a ambos productores del álbum Adentro.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [The Clinic — Francisca Valenzuela y la discriminación a mujeres en la música (2023)](https://www.theclinic.cl/2023/10/04/francisca-valenzuela-entrevista-dos-en-la-ciudad-the-clinic/)
 
 ### 4. franciscavalenzuela-4
 
-**Contexto**  
-Desde su primer éxito "Peces" hasta discos como "Tajo Abierto", Francisca Valenzuela pasó de la autogestión a escenarios gigantes como Lollapalooza y Viña.
+**Contexto:** Spotify enumera acciones que influyen en el perfil de gustos de una persona.
 
-**Pregunta**  
-¿Qué rol cumple compartir escenario con otras colegas en sus conciertos?
+**Pregunta:** ¿Cuál conjunto aparece como interacción directa con canciones?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Crear redes de apoyo y colaboración entre mujeres en lugar de competir entre sí.
-- B: Ahorrar tiempo para terminar el concierto antes de medianoche.
-- C: Evitar que el público cante las canciones conocidas.
-- D: Competir para ver quién tiene el micrófono más caro.
+**Alternativas:**
+- A. Seguir artistas e indicar edad o idioma.
+- B. Usar la app desde distintos dispositivos y lugares.
+- C (correcta). Buscar, escuchar, saltar o guardar canciones.
+- D. Elegir listas editoriales y compartirlas con amistades.
 
-**Retroalimentación actual**  
-¡Exacto! La colaboración entre artistas fortalece a toda la escena.
+**Retroalimentación:** Spotify lista búsquedas, escuchas, saltos y guardados como señales del perfil de gusto.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Spotify Safety & Privacy Centre — Understanding recommendations](https://www.spotify.com/uk/safetyandprivacy/understanding-recommendations)
 
 ### 5. franciscavalenzuela-5
 
-**Contexto**  
-Hoy varios países discuten o aplican cuotas mínimas de participación femenina en festivales financiados o masivos.
+**Contexto:** Francisca Valenzuela dijo que Adentro es un álbum propio por su independencia y decisiones artísticas.
 
-**Pregunta**  
-¿Cuál es el objetivo principal de esas medidas?
+**Pregunta:** ¿Qué rasgo destacó sobre la producción de Adentro?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Garantizar igualdad de oportunidades para que el público también conozca proyectos liderados por mujeres.
-- B: Eliminar el rock y el pop de los eventos culturales.
-- C: Hacer que los festivales duren una semana completa.
-- D: Prohibir las bandas mixtas.
+**Alternativas:**
+- A. Fue publicado por un sello internacional de música pop.
+- B. Fue grabado como registro de una gira en vivo.
+- C. Fue realizado como una colaboración de Ruidosa con festivales.
+- D (correcta). Fue un proyecto independiente, sin una discográfica.
 
-**Retroalimentación actual**  
-¡Bien! Emparejar la cancha permite que más talento llegue al público.
+**Retroalimentación:** La entrevista dice que el disco fue independiente y sin discográfica.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [The Clinic — Francisca Valenzuela y la discriminación a mujeres en la música (2023)](https://www.theclinic.cl/2023/10/04/francisca-valenzuela-entrevista-dos-en-la-ciudad-the-clinic/)
 
 ---
 
-## Nivel 7: Mon Laferte
+## Nivel: Mon Laferte
 
 ### 1. monlaferte-1
 
-**Contexto**  
-Antes de llenar estadios y ganar varios Latin Grammy, Mon Laferte cantó en micros, bares y trabajó duro de forma independiente en Chile y México.
+**Contexto:** En una entrevista sobre La Trenza, Mon Laferte conversó sobre los ritmos que atraviesan el disco.
 
-**Pregunta**  
-¿Qué nos muestra el recorrido de Mon Laferte antes de hacerse famosa?
+**Pregunta:** ¿Qué estilos se mencionan al describir La Trenza?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Que muchas artistas mujeres construyen su carrera a pulso durante años antes de recibir apoyo de la industria.
-- B: Que basta con subir un solo video de 5 segundos para llenar un estadio.
-- C: Que los programas de televisión garantizan el éxito artístico automático.
-- D: Que en México no se escucha música rock.
+**Alternativas:**
+- A. Solo música electrónica y ambient.
+- B. Únicamente metal y punk.
+- C. Jazz instrumental y música de videojuegos.
+- D (correcta). Cumbia y bolero, entre otros ritmos.
 
-**Retroalimentación actual**  
-¡Correcto! Su éxito fue fruto de años de perseverancia y trabajo propio.
+**Retroalimentación:** La entrevista plantea que La Trenza va de cumbia a boleros.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Time Out México — Mon Laferte habla de La Trenza](https://www.timeoutmexico.mx/ciudad-de-mexico/musica/mon-laferte-nos-habla-sobre-su-nuevo-disco-la-trenza)
 
 ### 2. monlaferte-2
 
-**Contexto**  
-Mon Laferte ha contado en entrevistas que al llegar a la industria musical le pedían cambiar su forma de vestir y suavizar su carácter para "vender más", y que cuando una mujer opina fuerte la tildan de "difícil".
+**Contexto:** Mon explicó que se siente cómoda con estilos distintos, entre ellos metal, bolero, tango, vals y cumbia.
 
-**Pregunta**  
-¿Qué crítica hace Mon Laferte sobre el trato hacia las mujeres en la música?
+**Pregunta:** ¿Qué idea sobre su relación con los géneros expresa?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Que se intenta moldear a las artistas como un producto y se castiga que tengan carácter y opinión propia.
-- B: Que no deberían existir vestuarios teatrales en los conciertos.
-- C: Que las cantantes nunca deben dar entrevistas en radio.
-- D: Que los discos no necesitan portadas diseñadas.
+**Alternativas:**
+- A (correcta). Dijo sentirse cómoda con una variedad de estilos musicales.
+- B. Se limita al bolero y evita los demás géneros.
+- C. Solo canta estilos que suenan en la radio.
+- D. Cambia de género según la ciudad donde actúa.
 
-**Retroalimentación actual**  
-¡Exacto! Defender la identidad propia frente a presiones comerciales requiere mucha valentía.
+**Retroalimentación:** La artista enumera varios estilos con los que se siente cómoda.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Time Out México — Mon Laferte habla de La Trenza](https://www.timeoutmexico.mx/ciudad-de-mexico/musica/mon-laferte-nos-habla-sobre-su-nuevo-disco-la-trenza)
 
 ### 3. monlaferte-3
 
-**Contexto**  
-En discos como "Norma" o "La Trenza", Mon Laferte mezcla rock alternativo con bolero, cumbia y estética retro-teatral, sin encajar en una sola etiqueta.
+**Contexto:** Mon Laferte comentó que algunas canciones en sus conciertos reciben arreglos distintos a los del disco.
 
-**Pregunta**  
-¿Por qué a veces los algoritmos tienen problemas con artistas tan versátiles como Mon Laferte?
+**Pregunta:** ¿Qué cambio menciona de forma explícita?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Porque los sistemas prefieren clasificar a cada artista en una sola caja simple para venderla fácil.
-- B: Porque los servidores no pueden reproducir canciones con trompetas y guitarras juntas.
-- C: Porque está prohibido mezclar géneros en un mismo álbum.
-- D: Porque las canciones retro solo funcionan en televisores antiguos.
+**Alternativas:**
+- A. Cambiar todas las letras al inglés durante la gira.
+- B (correcta). Algunas canciones reciben arreglos distintos en vivo.
+- C. Regrabar las voces en cada presentación del concierto.
+- D. Usar siempre la misma instrumentación que en el álbum.
 
-**Retroalimentación actual**  
-¡Muy bien! La creatividad muchas veces rompe las etiquetas rígidas de las plataformas.
+**Retroalimentación:** La entrevista dice que a algunas canciones les hacen arreglos y sorprenden al público.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Time Out México — Mon Laferte habla de La Trenza](https://www.timeoutmexico.mx/ciudad-de-mexico/musica/mon-laferte-nos-habla-sobre-su-nuevo-disco-la-trenza)
 
 ### 4. monlaferte-4
 
-**Contexto**  
-Mon Laferte también es pintora y muralista, y lleva su arte visual a las portadas y escenografías de sus giras.
+**Contexto:** Spotify explica que las tendencias generales son una de varias señales que pueden considerar sus recomendaciones.
 
-**Pregunta**  
-¿Qué aporta que una artista controle tanto su música como su estética visual?
+**Pregunta:** ¿Qué conclusión es más cuidadosa sobre las tendencias?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Le da coherencia total a su obra y evita que otros decidan su imagen por ella.
-- B: Hace que los conciertos no necesiten iluminación.
-- C: Obliga a que el público pinte cuadros durante el show.
-- D: Reemplaza completamente las letras de las canciones.
+**Alternativas:**
+- A. Determinan por sí solas todo lo que oye cada usuario.
+- B. No tienen ninguna relación con recomendaciones.
+- C (correcta). Aportan una señal junto con gustos y datos del contenido.
+- D. Hacen que la misma canción aparezca en todas las cuentas.
 
-**Retroalimentación actual**  
-¡Exacto! Tomar el control creativo es una forma poderosa de autonomía.
+**Retroalimentación:** La plataforma menciona tendencias junto con perfil, contenido y otras señales.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Spotify Safety & Privacy Centre — Understanding recommendations](https://www.spotify.com/uk/safetyandprivacy/understanding-recommendations)
 
 ### 5. monlaferte-5
 
-**Contexto**  
-En Viña del Mar, Mon Laferte donó sus ganancias de un concierto solidario y siempre ha mantenido un vínculo fuerte con sus orígenes.
+**Contexto:** Mon Laferte dijo que algunas canciones de sus conciertos reciben arreglos distintos a la versión del disco.
 
-**Pregunta**  
-¿Por qué conecta tanto con públicos de distintas edades en Chile?
+**Pregunta:** ¿Qué explicó que hacen con algunas canciones en vivo?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Por su entrega emocional genuina y por no olvidar de dónde viene.
-- B: Porque solo canta canciones de menos de un minuto.
-- C: Porque nunca realiza giras fuera de su ciudad.
-- D: Porque prohíbe grabar sus conciertos con celulares.
+**Alternativas:**
+- A. Reproducen cada arreglo exactamente igual al álbum.
+- B. Cambian las letras para adaptarlas a cada ciudad.
+- C. Reducen siempre la instrumentación a voz y guitarra.
+- D (correcta). A veces les agregan arreglos distintos y sorprenden al público.
 
-**Retroalimentación actual**  
-¡Bien! La autenticidad traspasa pantallas y generaciones.
+**Retroalimentación:** La entrevista cuenta que algunas canciones reciben arreglos distintos en concierto.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Time Out México — Mon Laferte habla de La Trenza](https://www.timeoutmexico.mx/ciudad-de-mexico/musica/mon-laferte-nos-habla-sobre-su-nuevo-disco-la-trenza)
 
 ---
 
-## Nivel 8: Rubio
+## Nivel: Rubio
 
 ### 1. rubio-1
 
-**Contexto**  
-Rubio es el proyecto personal de Fran Straube, quien antes tocó batería y cantó en bandas como Miss Garrison antes de lanzar su propia propuesta experimental.
+**Contexto:** Fran Straube describe Rubio como un proyecto que incluye al equipo que trabaja alrededor de ella.
 
-**Pregunta**  
-¿Qué demuestra la trayectoria de Fran Straube con Rubio?
+**Pregunta:** ¿Qué evita asumir esa descripción?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Que una mujer puede pasar de ser baterista de banda a dirigir un proyecto electrónico y visual propio.
-- B: Que los bateristas tienen prohibido cantar al mismo tiempo.
-- C: Que la música experimental solo se puede hacer en Japón.
-- D: Que para ser solista hay que dejar todos los instrumentos.
+**Alternativas:**
+- A. Que Fran Straube participe en el proyecto musical.
+- B. Que el proyecto tenga una identidad sonora propia.
+- C. Que se presenten algunas canciones en vivo.
+- D (correcta). No verlo como un proyecto individual separado de su equipo.
 
-**Retroalimentación actual**  
-¡Exacto! Fran Straube domina instrumentos, composición y dirección artística.
+**Retroalimentación:** EL PAÍS recoge que Straube no ve Rubio como un proyecto individual aislado del equipo.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [EL PAÍS — Fran Straube: Rubio, cantante chilena (2026)](https://elpais.com/chile/2026-02-28/rubio-cantante-chilena-a-latinoamerica-le-faltaba-su-momento-en-la-cima.html)
 
 ### 2. rubio-2
 
-**Contexto**  
-Fran Straube ha comentado que en la escena alternativa muchas veces la gente se sorprende al ver a una mujer manejando máquinas, sintetizadores y dirigiendo todo el sonido en vivo.
+**Contexto:** En la entrevista, Rubio aparece descrito dentro del pop alternativo latinoamericano.
 
-**Pregunta**  
-¿Qué estereotipo de género refleja esa sorpresa del público?
+**Pregunta:** ¿Qué categoría usa la nota para describir su propuesta?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: La falsa idea de que la tecnología musical y las máquinas electrónicas son "cosa de hombres".
-- B: Que los sintetizadores son demasiado pesados para llevarlos de gira.
-- C: Que en los conciertos electrónicos no hay público joven.
-- D: Que las mujeres solo pueden tocar instrumentos de viento.
+**Alternativas:**
+- A (correcta). Pop alternativo.
+- B. Ópera clásica.
+- C. Música folclórica exclusivamente acústica.
+- D. Metal sinfónico.
 
-**Retroalimentación actual**  
-¡Correcto! La tecnología musical no tiene género, aunque los estereotipos digan lo contrario.
+**Retroalimentación:** La nota clasifica a Rubio como pop alternativo.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [EL PAÍS — Fran Straube: Rubio, cantante chilena (2026)](https://elpais.com/chile/2026-02-28/rubio-cantante-chilena-a-latinoamerica-le-faltaba-su-momento-en-la-cima.html)
 
 ### 3. rubio-3
 
-**Contexto**  
-La música de Rubio tiene atmósferas hipnóticas y cambios inesperados, muy distintos a la fórmula de 15 segundos pensada para volverse trend en redes.
+**Contexto:** La entrevista de EL PAÍS presenta a Fran Straube y su proyecto Rubio antes de una nueva etapa de conciertos.
 
-**Pregunta**  
-¿Qué ocurre cuando las plataformas premian solo canciones pensadas para videos cortos de 15 segundos?
+**Pregunta:** ¿Qué dato identifica a la artista detrás del proyecto?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Proyectos artísticos profundos como Rubio reciben menos empuje del algoritmo.
-- B: Todas las canciones pasan a durar 10 minutos automáticamente.
-- C: Las redes sociales borran los videos que tengan música chilena.
-- D: Los audífonos dejan de reproducir sonidos graves.
+**Alternativas:**
+- A. Rubio es el nombre de una banda japonesa de math-rock.
+- B (correcta). Rubio es el proyecto musical asociado a Fran Straube.
+- C. Rubio es el título de un álbum de Makiza.
+- D. Rubio es el nombre de una plataforma de streaming.
 
-**Retroalimentación actual**  
-¡Muy bien! Vale la pena darse el tiempo de escuchar propuestas distintas a los trends rápidos.
+**Retroalimentación:** El artículo identifica a Fran Straube como la artista detrás de Rubio.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [EL PAÍS — Fran Straube: Rubio, cantante chilena (2026)](https://elpais.com/chile/2026-02-28/rubio-cantante-chilena-a-latinoamerica-le-faltaba-su-momento-en-la-cima.html)
 
 ### 4. rubio-4
 
-**Contexto**  
-Rubio ha tocado en festivales internacionales importantes en Europa, México y Estados Unidos, representando a la música chilena de vanguardia.
+**Contexto:** Spotify enumera acciones que influyen en su interpretación de los gustos de cada persona.
 
-**Pregunta**  
-¿Cómo logra un proyecto experimental chileno llegar a escenarios del mundo sin ser pop masivo?
+**Pregunta:** ¿Qué conjunto menciona como interacciones con música?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Con una identidad visual y sonora única que destaca en circuitos alternativos y festivales.
-- B: Pagando para aparecer en todos los videojuegos de fútbol.
-- C: Copiando exactamente las canciones del Top 1 Global.
-- D: Cantando únicamente sin micrófono.
+**Alternativas:**
+- A. Seguir artistas e indicar edad o idioma.
+- B. Usar la app desde distintos dispositivos y lugares.
+- C (correcta). Buscar, escuchar, saltar o guardar canciones.
+- D. Elegir listas editoriales y compartirlas con amistades.
 
-**Retroalimentación actual**  
-¡Así es! La originalidad abre puertas en todo el mundo.
+**Retroalimentación:** Spotify lista búsquedas, escuchas, saltos y guardados como señales del perfil de gusto.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Spotify Safety & Privacy Centre — Understanding recommendations](https://www.spotify.com/uk/safetyandprivacy/understanding-recommendations)
 
 ### 5. rubio-5
 
-**Contexto**  
-En sus shows, Rubio cuida cada luz, vestuario y visual como si fuera una película en vivo.
+**Contexto:** El programa de Música de 7° básico distingue los objetivos OA 01 y OA 02.
 
-**Pregunta**  
-¿Qué aprendemos al descubrir proyectos como Rubio?
+**Pregunta:** ¿Cuál acción corresponde específicamente al OA 01?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Que la música también es un espacio para experimentar, imaginar mundos nuevos y ser libre.
-- B: Que solo existe un estilo válido para hacer canciones.
-- C: Que no se pueden usar luces de colores en conciertos chilenos.
-- D: Que el arte visual y la música nunca deben mezclarse.
+**Alternativas:**
+- A. Identificar timbres, ritmos y procedimientos compositivos.
+- B. Relacionar la música con su función dentro de la sociedad.
+- C. Reconocer patrones rítmicos y describir su organización.
+- D (correcta). Comunicar ideas o sensaciones que surgen al escuchar música.
 
-**Retroalimentación actual**  
-¡Exacto! La música es un laboratorio creativo sin límites.
+**Retroalimentación:** El OA 01 se centra en expresar respuestas e ideas surgidas de la escucha.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Currículum Nacional — Música 7° básico, OA 01](https://www.curriculumnacional.cl/614/w3-article-70586.html)
 
 ---
 
-## Nivel 9: chini.png
+## Nivel: Chini.png
 
 ### 1. chinipng-1
 
-**Contexto**  
-chini.png (Chini Ayarza) es música y artista visual chilena. Su proyecto mezcla rock alternativo, indie y una estética llena de pintura, dibujo y color.
+**Contexto:** CNN Chile describe El Día Libre de Polux (2023) como parte de la carrera solista de Chini.png.
 
-**Pregunta**  
-¿Qué hace especial la propuesta de chini.png dentro del rock alternativo chileno?
+**Pregunta:** ¿En qué año ubica la nota ese álbum?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Une la pintura y el arte visual con guitarras indie y letras poéticas muy personales.
-- B: Solo publica canciones en formato de imagen sin sonido.
-- C: Toca exclusivamente en museos sin público.
-- D: Prohíbe el uso de guitarras eléctricas en sus discos.
+**Alternativas:**
+- A. 2015.
+- B. 2018.
+- C (correcta). 2023.
+- D. 2025.
 
-**Retroalimentación actual**  
-¡Exacto! Su mundo visual y sonoro van siempre de la mano.
+**Retroalimentación:** La nota identifica El Día Libre de Polux como álbum de 2023.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [CNN Chile — Chini.png y la industria musical en Chile](https://www.cnnchile.com/cultura/chini-png-musica-chile-mujeres-rock-hombres-entrevista/)
 
 ### 2. chinipng-2
 
-**Contexto**  
-Chini Ayarza ha reflexionado sobre cómo en el circuito rockero e indie chileno muchas veces los espacios y medios se enfocan primero en las bandas de hombres, dejando a los proyectos liderados por mujeres como "una categoría aparte".
+**Contexto:** La entrevista describe rock, folk y electrónica entre los estilos explorados por Chini.png.
 
-**Pregunta**  
-¿Por qué es injusto etiquetar la música hecha por mujeres como una "categoría aparte"?
+**Pregunta:** ¿Qué conjunto de estilos menciona la nota?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Porque sugiere que lo "normal" es el rock hecho por hombres y que las mujeres son solo un anexo.
-- B: Porque las mujeres usan guitarras de distinto tamaño.
-- C: Porque el rock alternativo nació solo para hombres.
-- D: Porque las plataformas no tienen la palabra "rock" en español.
+**Alternativas:**
+- A. Pop, folk y bases electrónicas en sus canciones.
+- B. Rock, jazz y bases electrónicas en sus canciones.
+- C. Rock, folk y arreglos orquestales en sus canciones.
+- D (correcta). Rock, folk y música electrónica.
 
-**Retroalimentación actual**  
-¡Muy bien! Las mujeres son parte central del rock y el indie, no un subgénero.
+**Retroalimentación:** CNN Chile presenta esa variedad estilística en su perfil.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [CNN Chile — Chini.png y la industria musical en Chile](https://www.cnnchile.com/cultura/chini-png-musica-chile-mujeres-rock-hombres-entrevista/)
 
 ### 3. chinipng-3
 
-**Contexto**  
-Su disco "El Día Libre de Polux" ganó reconocimiento de la crítica, aunque en los algoritmos masivos casi no aparece junto a los grandes hits comerciales.
+**Contexto:** La nota describe canciones del álbum con guitarras eléctricas y acústicas, bases electrónicas y letras introspectivas.
 
-**Pregunta**  
-¿Por qué es importante que existan espacios como este juego o recomendaciones entre amigos para conocer a chini.png?
+**Pregunta:** ¿Qué combinación instrumental/sonora aparece en esa descripción?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Porque el algoritmo rara vez te mostrará rock alternativo independiente si no lo buscas activamente.
-- B: Porque chini.png no tiene permitido subir canciones a internet.
-- C: Porque los discos independientes se autodestruyen después de un mes.
-- D: Porque el rock chileno solo se escucha en cintas VHS.
+**Alternativas:**
+- A (correcta). Guitarras acústicas y eléctricas, con bases electrónicas.
+- B. Piano eléctrico, cuerdas y bases de percusión electrónica.
+- C. Sintetizadores, voces y guitarras, sin bases electrónicas.
+- D. Guitarras acústicas con percusión latina y bajo eléctrico.
 
-**Retroalimentación actual**  
-¡Correcto! Descubrir fuera del algoritmo requiere curiosidad y comunidad.
+**Retroalimentación:** La entrevista especifica esos elementos del disco.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [CNN Chile — Chini.png y la industria musical en Chile](https://www.cnnchile.com/cultura/chini-png-musica-chile-mujeres-rock-hombres-entrevista/)
 
 ### 4. chinipng-4
 
-**Contexto**  
-El nombre "chini.png" hace un guiño directo a los archivos de imagen digital, conectando su faceta de diseñadora/pintora con la era de internet.
+**Contexto:** Spotify dice que los sistemas consideran características del contenido, como el género musical.
 
-**Pregunta**  
-¿Qué demuestra esa elección de nombre artístico?
+**Pregunta:** ¿Cuál ejemplo identifica una característica del contenido?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Creatividad para construir una identidad propia que mezcla artes visuales y música.
-- B: Que su música solo se puede escuchar abriendo Paint.
-- C: Que no le gusta cantar en vivo frente a personas.
-- D: Que todas las artistas deben usar extensiones de archivo en su nombre.
+**Alternativas:**
+- A. La edad de la persona que la escucha.
+- B (correcta). El género musical que caracteriza esa canción.
+- C. El idioma elegido en el teléfono.
+- D. La hora del día en que se abre la app.
 
-**Retroalimentación actual**  
-¡Bien! Hasta el nombre refleja su universo pictórico y digital.
+**Retroalimentación:** Spotify enumera el género entre las características del contenido musical.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Spotify Safety & Privacy Centre — Understanding recommendations](https://www.spotify.com/uk/safetyandprivacy/understanding-recommendations)
 
 ### 5. chinipng-5
 
-**Contexto**  
-Chini Ayarza también colabora con otras bandas y artistas de la escena independiente de Santiago.
+**Contexto:** El OA 02 propone reconocer elementos del lenguaje musical durante la escucha.
 
-**Pregunta**  
-¿Cómo ayuda la colaboración entre bandas independientes a enfrentar la falta de difusión masiva?
+**Pregunta:** ¿Qué observación se enfoca en la textura de una canción de Chini.png?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Permite compartir público, organizar tocatas autogestionadas y apoyarse mutuamente.
-- B: Hace que todas las bandas deban usar el mismo nombre.
-- C: Obliga a dejar de tocar instrumentos en vivo.
-- D: Elimina la necesidad de ensayar antes de un concierto.
+**Alternativas:**
+- A. Marcar el pulso y contar tiempos dentro de cada compás.
+- B. Seguir la melodía para notar sus movimientos agudos y graves.
+- C (correcta). Oír qué capas suenan juntas y cuándo entra o sale cada una.
+- D. Describir cuándo aumenta o disminuye la intensidad general.
 
-**Retroalimentación actual**  
-¡Exacto! La red de apoyo hace crecer la escena independiente.
+**Retroalimentación:** La textura se observa en las capas que suenan juntas y sus entradas.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Currículum Nacional — Música 7° básico, OA 02](https://www.curriculumnacional.cl/614/w3-article-70587.html)
 
 ---
 
-## Nivel 10: Snail Mail
+## Nivel: Snail Mail
 
 ### 1. snailmail-1
 
-**Contexto**  
-Lindsey Jordan formó Snail Mail cuando tenía apenas 15 años, escribiendo y tocando sus propias guitarras de indie rock.
+**Contexto:** Lindsey Jordan empezó a tocar guitarra en la escuela primaria y escribía canciones a los 12 años.
 
-**Pregunta**  
-¿Qué inspira el caso de Snail Mail a estudiantes de 12 o 13 años?
+**Pregunta:** ¿Qué habilidad desarrolló temprano según Spotify for Artists?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Que no hay que esperar a ser adulto para empezar a crear canciones y formar un proyecto serio.
-- B: Que los adolescentes tienen prohibido tocar rock alternativo.
-- C: Que solo se puede grabar música después de terminar la universidad.
-- D: Que las guitarras indie solo se venden a mayores de 21 años.
+**Alternativas:**
+- A (correcta). Tocaba guitarra y escribía canciones desde niña.
+- B. Producía discos de larga duración para otros artistas.
+- C. Tocaba batería en una banda escolar de metal.
+- D. Escribía críticas musicales para una revista.
 
-**Retroalimentación actual**  
-¡Exacto! A los 15 años ya estaba componiendo canciones que recorrerían el mundo.
+**Retroalimentación:** La entrevista de Spotify for Artists respalda ambos datos.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Spotify for Artists — Snail Mail on songwriting (2019)](https://artists.spotify.com/ms/blog/snail-mail-on-staying-focused-and-keeping-it-personal-as-a-songwriter)
 
 ### 2. snailmail-2
 
-**Contexto**  
-Lindsey Jordan ha contado en entrevistas que le molestaba que la prensa la presentara siempre como "la adolescente con guitarra" en vez de hablar en serio de su composición y su técnica como guitarrista.
+**Contexto:** Spotify for Artists cuenta que Sticki EP salió en 2015, cuando Jordan tenía 16 años.
 
-**Pregunta**  
-¿Qué sesgo aparece cuando se minimiza a una artista joven y mujer?
+**Pregunta:** ¿Qué relación temporal establece la nota?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Se la trata como una curiosidad por su edad y género en lugar de valorar su talento musical real.
-- B: Se le regalan demasiadas guitarras en cada concierto.
-- C: Se prohíbe que toque canciones rápidas en vivo.
-- D: Se obliga a que todos sus discos tengan portada azul.
+**Alternativas:**
+- A. Lush apareció cuando tenía 16 años.
+- B (correcta). Sticki salió en 2015, cuando tenía 16.
+- C. Sticki apareció después de Valentine.
+- D. Habit fue grabado cuando tenía 12 años.
 
-**Retroalimentación actual**  
-¡Muy bien! Ser joven y mujer no quita seriedad ni profundidad artística.
+**Retroalimentación:** La nota indica el año y la edad al publicar Sticki.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Spotify for Artists — Snail Mail on songwriting (2019)](https://artists.spotify.com/ms/blog/snail-mail-on-staying-focused-and-keeping-it-personal-as-a-songwriter)
 
 ### 3. snailmail-3
 
-**Contexto**  
-El indie rock de guitarras como el de Snail Mail suele tener menos espacio en las listas más populares de hoy, dominadas por hits ultra-producidos.
+**Contexto:** La entrevista describe Lush como el álbum debut que consolidó la atención crítica hacia Snail Mail.
 
-**Pregunta**  
-¿Qué pasa con géneros como el indie rock cuando el algoritmo solo empuja tendencias virales?
+**Pregunta:** ¿Qué álbum identifica la nota como debut?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Quedan ocultos para quienes nunca salen de la pestaña de "Tendencias" o "Top Global".
-- B: Las guitarras dejan de sonar en los parlantes.
-- C: Las canciones en inglés desaparecen de internet.
-- D: Los conciertos indie pasan a ser gratuitos por ley.
+**Alternativas:**
+- A. Habit, publicado en 2018.
+- B. Sticki, publicado en 2019.
+- C (correcta). Lush, publicado en 2018.
+- D. Valentine, publicado en 2015.
 
-**Retroalimentación actual**  
-¡Correcto! Explorar más allá del Top Global abre todo un mundo de guitarras y estilos.
+**Retroalimentación:** Spotify for Artists ubica Lush en 2018 y lo llama su debut.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Spotify for Artists — Snail Mail on songwriting (2019)](https://artists.spotify.com/ms/blog/snail-mail-on-staying-focused-and-keeping-it-personal-as-a-songwriter)
 
 ### 4. snailmail-4
 
-**Contexto**  
-El nombre "Snail Mail" (correo lento o carta física) contrasta con la velocidad frenética de internet y las redes sociales.
+**Contexto:** Spotify dice que búsquedas, escuchas, saltos y guardados influyen en el perfil de gustos.
 
-**Pregunta**  
-¿Qué invitación nos hace ese nombre en tiempos de algoritmos rápidos?
+**Pregunta:** ¿Qué puede ocurrir en las recomendaciones personalizadas de dos oyentes?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: A tomarnos el tiempo de escuchar álbumes con calma, como quien lee una carta honesta.
-- B: A no usar nunca internet para escuchar música.
-- C: A enviar discos por correo postal en lugar de usar audífonos.
-- D: A acelerar todas las canciones al doble de velocidad.
+**Alternativas:**
+- A. Las listas editoriales se reordenan según los temas guardados.
+- B. Los saltos eliminan esas canciones del catálogo de la plataforma.
+- C. Los guardados reemplazan por completo las señales de tendencias.
+- D (correcta). Pueden reflejar gustos distintos construidos con esas acciones.
 
-**Retroalimentación actual**  
-¡Bien! Escuchar con atención nos conecta mucho más con la música.
+**Retroalimentación:** Spotify explica que las acciones del oyente influyen en su perfil.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Spotify Safety & Privacy Centre — Understanding recommendations](https://www.spotify.com/uk/safetyandprivacy/understanding-recommendations)
 
 ### 5. snailmail-5
 
-**Contexto**  
-Su primer álbum "Lush" fue aclamado mundialmente y llevó a Snail Mail a girar por Norteamérica, Europa y Asia.
+**Contexto:** El programa de Música de 7° básico distingue los objetivos OA 01 y OA 02.
 
-**Pregunta**  
-¿Qué demuestra el éxito internacional de "Lush"?
+**Pregunta:** ¿Cuál acción corresponde específicamente al OA 01?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Que el rock alternativo liderado por mujeres jóvenes sigue muy vivo y conecta en todo el mundo.
-- B: Que el rock murió hace treinta años.
-- C: Que solo las bandas de cinco integrantes pueden hacer giras.
-- D: Que es imposible hacer indie rock sin sintetizadores.
+**Alternativas:**
+- A (correcta). Comunicar ideas o sensaciones que surgen al escuchar música.
+- B. Identificar timbres, ritmos y procedimientos compositivos.
+- C. Relacionar la música con su función dentro de la sociedad.
+- D. Reconocer patrones rítmicos y describir su organización.
 
-**Retroalimentación actual**  
-¡Exacto! Las nuevas generaciones siguen renovando el rock alternativo.
+**Retroalimentación:** El OA 01 se centra en expresar respuestas e ideas surgidas de la escucha.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Currículum Nacional — Música 7° básico, OA 01](https://www.curriculumnacional.cl/614/w3-article-70586.html)
 
 ---
 
-## Nivel 11: Paramore
+## Nivel: Paramore
 
 ### 1. paramore-1
 
-**Contexto**  
-En los años 2000, la escena pop-punk y rock estaba formada casi en un 95% por bandas de hombres. En medio de eso apareció Paramore, liderada por Hayley Williams.
+**Contexto:** En 2024 Paramore ganó el Grammy a Mejor Álbum de Rock por This Is Why.
 
-**Pregunta**  
-¿Qué significó la llegada de Paramore para miles de chicas que querían tocar rock?
+**Pregunta:** ¿Qué premio recibió Paramore en esa ceremonia?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Les mostró que una mujer podía liderar una banda de rock masiva con energía y voz propia.
-- B: Significó que las mujeres solo podían cantar baladas lentas.
-- C: Prohibió que los hombres tocaran batería en bandas pop-punk.
-- D: Hizo que el rock dejara de usar guitarras eléctricas.
+**Alternativas:**
+- A. Álbum del Año por After Laughter.
+- B (correcta). Mejor Álbum de Rock por This Is Why.
+- C. Mejor Álbum Pop por Riot!.
+- D. Mejor Artista Nuevo por Brand New Eyes.
 
-**Retroalimentación actual**  
-¡Exacto! Hayley Williams se convirtió en un referente enorme para nuevas generaciones.
+**Retroalimentación:** La categoría y el álbum ganador aparecen en el registro de los Grammy.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Recording Academy — Paramore: premios y nominaciones Grammy](https://www.grammy.com/artists/paramore/7833/)
 
 ### 2. paramore-2
 
-**Contexto**  
-Hayley Williams ha denunciado varias veces que durante años sufrió comentarios machistas en festivales de rock y que la prensa intentaba enfrentarla constantemente con otras cantantes mujeres.
+**Contexto:** En 2024 Paramore también ganó Mejor Interpretación de Música Alternativa por “This Is Why”.
 
-**Pregunta**  
-¿Por qué es dañina esa costumbre de la industria de enfrentar a las mujeres entre sí?
+**Pregunta:** ¿Qué otra categoría ganó ese año?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Porque hace creer que solo hay espacio para "una mujer a la vez", en vez de abrir espacio para todas.
-- B: Porque hace que las entradas a conciertos cuesten el doble.
-- C: Porque impide que las bandas graben discos en verano.
-- D: Porque obliga a cambiar el color de pelo en cada gira.
+**Alternativas:**
+- A. Mejor Interpretación Solista de Música Country.
+- B. Mejor Álbum Vocal de Música Global.
+- C (correcta). Mejor Interpretación de Música Alternativa.
+- D. Mejor Interpretación de Metal.
 
-**Retroalimentación actual**  
-¡Muy bien! En la música hay espacio de sobra para todas las artistas sin rivalidades inventadas.
+**Retroalimentación:** El registro oficial incluye ese segundo premio para Paramore.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Recording Academy — Paramore: premios y nominaciones Grammy](https://www.grammy.com/artists/paramore/7833/)
 
 ### 3. paramore-3
 
-**Contexto**  
-A lo largo de su carrera, Paramore cambió de estilo desde el pop-punk de "Riot!" hacia el synth-pop/rock de "After Laughter" y el post-punk de "This Is Why".
+**Contexto:** Los premios se otorgan en categorías específicas; un premio a un álbum no significa ganar Álbum del Año.
 
-**Pregunta**  
-¿Qué enseña esa evolución frente a la presión de repetir siempre la misma fórmula?
+**Pregunta:** ¿Qué distinción es correcta para This Is Why en 2024?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Que una banda liderada por una mujer tiene derecho a reinventarse y crecer sin quedarse atrapada en el pasado.
-- B: Que cambiar de estilo borra automáticamente las canciones antiguas.
-- C: Que el público no acepta ningún cambio en una banda.
-- D: Que solo se puede grabar un disco cada veinte años.
+**Alternativas:**
+- A. Ganó Álbum del Año y perdió Mejor Álbum de Rock.
+- B. Ganó Mejor Álbum Pop y Mejor Álbum de Rock.
+- C. No recibió premios Grammy en 2024.
+- D (correcta). Ganó Mejor Álbum de Rock, no Álbum del Año.
 
-**Retroalimentación actual**  
-¡Correcto! Evolucionar libremente es parte de ser artista.
+**Retroalimentación:** El registro de 2024 permite distinguir categoría y título general.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Recording Academy — Paramore: premios y nominaciones Grammy](https://www.grammy.com/artists/paramore/7833/)
 
 ### 4. paramore-4
 
-**Contexto**  
-En 2024, Paramore ganó dos premios Grammy en categorías de rock, siendo la primera banda liderada por una mujer en ganar Mejor Álbum de Rock en décadas.
+**Contexto:** Spotify dice que una recomendación puede considerar tanto señales personales como características de una canción.
 
-**Pregunta**  
-¿Qué revela el hecho de que pasaran tantos años sin una banda liderada por mujer ganando ese premio?
+**Pregunta:** ¿Por qué una canción de rock podría aparecerle a alguien que escucha Paramore?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Que la brecha de género en el rock ha sido enorme incluso en los premios más famosos del mundo.
-- B: Que ninguna mujer había grabado un disco de rock antes de 2024.
-- C: Que los premios Grammy no incluyen la categoría de rock.
-- D: Que Paramore es la única banda de rock que existe en Estados Unidos.
+**Alternativas:**
+- A (correcta). Sus gustos pueden conectar canciones con rasgos afines.
+- B. Porque el sistema solo muestra canciones de la misma década.
+- C. Porque cada banda elige las recomendaciones de sus oyentes.
+- D. Porque todas las canciones ganadoras aparecen en cada cuenta.
 
-**Retroalimentación actual**  
-¡Exacto! Ese hito histórico mostró cuánto camino aún queda por emparejar.
+**Retroalimentación:** Spotify explica recomendaciones a partir de varios tipos de señales.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Spotify Safety & Privacy Centre — Understanding recommendations](https://www.spotify.com/uk/safetyandprivacy/understanding-recommendations)
 
 ### 5. paramore-5
 
-**Contexto**  
-En sus conciertos actuales, Paramore invita y abre escenario a bandas jóvenes lideradas por mujeres y personas diversas.
+**Contexto:** El OA 02 propone identificar elementos musicales en la escucha de dos canciones.
 
-**Pregunta**  
-¿Qué logra esa acción concreta en la industria?
+**Pregunta:** ¿Qué aspecto se centra específicamente en el timbre?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Usa su fama para darle visibilidad real a nuevas artistas frente a miles de personas.
-- B: Acorta la duración del concierto principal a la mitad.
-- C: Evita que las canciones suenen en plataformas de streaming.
-- D: Hace que los fans no puedan cantar los coros.
+**Alternativas:**
+- A. Marcar el pulso y contar tiempos dentro de cada compás.
+- B (correcta). Comparar el timbre de los instrumentos en ambos álbumes.
+- C. Seguir la melodía y describir sus notas más agudas.
+- D. Observar cuándo aumenta o disminuye la intensidad general.
 
-**Retroalimentación actual**  
-¡Bien! Abrir el escenario a quienes vienen detrás multiplica las oportunidades.
+**Retroalimentación:** El timbre permite distinguir y comparar las cualidades de los sonidos.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [Currículum Nacional — Música 7° básico, OA 02](https://www.curriculumnacional.cl/614/w3-article-70587.html)
 
 ---
 
-## Nivel 12: tricot
+## Nivel: tricot
 
 ### 1. tricot-1
 
-**Contexto**  
-tricot es una banda japonesa de math-rock formada en Kioto por Ikkyu Nakajima, Motifour Kida y Hiromi Hirohiro, quienes fundaron su propio sello discográfico.
+**Contexto:** The FADER cuenta que el grupo y dos personas más asumían la administración de Bakuretsu Records.
 
-**Pregunta**  
-¿Por qué tricot decidió crear su propio sello independiente ("Bakuretsu Records")?
+**Pregunta:** ¿Qué ejemplo concreto de esa carga administrativa da la nota?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Para tener control total sobre su música y sus giras sin depender de presiones comerciales.
-- B: Porque en Japón está prohibido vender discos en tiendas.
-- C: Para no tener que tocar nunca en vivo frente al público.
-- D: Porque solo querían grabar canciones de menos de 10 segundos.
+**Alternativas:**
+- A. Estaban buscando una compañía que publicara su primer álbum.
+- B. Debían preparar la mezcla de su siguiente grabación.
+- C. Intentaban conseguir espacios para tocar en Japón.
+- D (correcta). A tres semanas de su gira, aún no tenían hoteles reservados.
 
-**Retroalimentación actual**  
-¡Exacto! La independencia les dio libertad total para crear su sonido único.
+**Retroalimentación:** La nota menciona que faltaban tres semanas para la gira y no tenían hoteles reservados.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [The FADER — Meet Tricot, The Japanese Trio Making Math Rock Cool Again (2015)](https://www.thefader.com/2015/10/24/tricot-gen-f-interview)
 
 ### 2. tricot-2
 
-**Contexto**  
-Las integrantes de tricot han contado que muchas veces las presentan en el extranjero primero como "banda de chicas" antes que por su increíble nivel técnico en guitarras y bajo.
+**Contexto:** La entrevista menciona que tricot se formó en 2010 y que sus integrantes procedían de la zona de Kioto.
 
-**Pregunta**  
-¿Qué problema tiene reducir una banda a la etiqueta "banda de chicas"?
+**Pregunta:** ¿Qué dato de origen aporta The FADER?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Desvía la atención de su talento, complejidad y trabajo musical como banda de rock.
-- B: Significa que no pueden usar amplificadores en el escenario.
-- C: Hace que sus canciones duren el doble en streaming.
-- D: Impide que viajen en avión a otros países.
+**Alternativas:**
+- A (correcta). Se formó en 2010; sus integrantes crecieron cerca de Kioto.
+- B. En Tokio durante la década de 1990, con integrantes de Kansai.
+- C. En Osaka durante la década de 2010, con integrantes de Tokio.
+- D. En Kioto durante la década de 2020, con integrantes de Osaka.
 
-**Retroalimentación actual**  
-¡Correcto! Nadie dice "banda de chicos" para hablar de rock; la música se valora por su arte.
+**Retroalimentación:** La entrevista da el año de formación y la región de origen.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [The FADER — Meet Tricot, The Japanese Trio Making Math Rock Cool Again (2015)](https://www.thefader.com/2015/10/24/tricot-gen-f-interview)
 
 ### 3. tricot-3
 
-**Contexto**  
-tricot canta en japonés y hace rock alternativo muy enérgico, algo que los algoritmos globales rara vez recomiendan en Chile si solo escuchas lo más comercial.
+**Contexto:** La entrevista describe canciones centradas en guitarras que cambian de dirección con frecuencia.
 
-**Pregunta**  
-¿Qué barreras rompe una banda como tricot cuando logra fans en Latinoamérica?
+**Pregunta:** ¿Qué rasgo musical destaca esa descripción?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Rompe la barrera del idioma, del género y de la burbuja comercial del algoritmo.
-- B: Obliga a todos los oyentes a aprender japonés en una semana.
-- C: Demuestra que el streaming traduce las canciones automáticamente.
-- D: Hace que todas las radios chilenas transmitan solo rock japonés.
+**Alternativas:**
+- A. Una estructura que repite el mismo patrón sin variaciones.
+- B (correcta). Arreglos de guitarra con giros y cambios inesperados.
+- C. Un repertorio compuesto solo por piezas acústicas lentas.
+- D. Canciones sin voz ni instrumentos de cuerda.
 
-**Retroalimentación actual**  
-¡Muy bien! La música conecta emociones más allá del idioma.
+**Retroalimentación:** The FADER destaca la imprevisibilidad y los cambios en sus canciones.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [The FADER — Meet Tricot, The Japanese Trio Making Math Rock Cool Again (2015)](https://www.thefader.com/2015/10/24/tricot-gen-f-interview)
 
 ### 4. tricot-4
 
-**Contexto**  
-En sus videos musicales y portadas, tricot mezcla humor, estética geométrica, colores intensos y mucha personalidad.
+**Contexto:** La vocalista Ikkyu Nakajima explicó que el grupo suele enfocarse primero en los sonidos y luego añade las letras.
 
-**Pregunta**  
-¿Qué aporta ver proyectos tan distintos al pop comercial de siempre?
+**Pregunta:** ¿Qué orden de trabajo describió?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Amplía nuestro gusto musical y nos enseña que hay mil formas creativas de hacer rock.
-- B: Nos obliga a dejar de escuchar música urbana.
-- C: Hace que los instrumentos suenen desafinados.
-- D: Reduce la variedad de estilos disponibles en internet.
+**Alternativas:**
+- A. Escribir letras completas y luego evitar cambiar el sonido.
+- B. Grabar voces al final de una gira, sin ensayar.
+- C (correcta). Primero explorar sonidos y después colocar las letras.
+- D. Elegir primero el título y luego copiar un arreglo.
 
-**Retroalimentación actual**  
-¡Así es! Escuchar variedad nos da libertad para elegir lo que realmente nos gusta.
+**Retroalimentación:** La entrevista recoge la explicación de Nakajima sobre su proceso.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
+**Fuente:** [The FADER — Meet Tricot, The Japanese Trio Making Math Rock Cool Again (2015)](https://www.thefader.com/2015/10/24/tricot-gen-f-interview)
 
 ### 5. tricot-5
 
-**Contexto**  
-Desde Maipú hasta Kioto, completaste este viaje descubriendo 12 proyectos liderados por mujeres en el urbano y el rock alternativo.
+**Contexto:** El OA 02 invita a identificar elementos del lenguaje musical en la escucha.
 
-**Pregunta**  
-¿Cuál es el aprendizaje principal de romper el algoritmo en este juego?
+**Pregunta:** ¿Qué acción permite describir específicamente el ritmo de una canción?
 
-**Alternativas actuales**
-- A **(marcada correcta actualmente)**: Que buscar activamente voces diversas y proyectos de mujeres enriquece nuestra cultura y combate la invisibilización.
-- B: Que los algoritmos siempre eligen lo mejor y no hay que cuestionarlos.
-- C: Que solo existe música buena en un solo país del mundo.
-- D: Que escuchar música en grupo está prohibido.
+**Alternativas:**
+- A. Distinguir los timbres de las guitarras y el bajo.
+- B. Describir si la melodía sube o baja de altura.
+- C. Observar los cambios de intensidad entre secciones.
+- D (correcta). Seguir el pulso y notar cuándo cambia el patrón rítmico.
 
-**Retroalimentación actual**  
-¡Felicidades! Tú decides qué escuchar y a quién darle visibilidad.
+**Retroalimentación:** El pulso y el patrón rítmico son elementos que pueden describirse al escuchar.
 
-**Fuente verificada**: No registrada en el código; verificar antes de añadir una cita.
-
----
+**Fuente:** [Currículum Nacional — Música 7° básico, OA 02](https://www.curriculumnacional.cl/614/w3-article-70587.html)

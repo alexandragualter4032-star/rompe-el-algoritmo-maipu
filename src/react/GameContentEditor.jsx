@@ -21,6 +21,10 @@ export function GameContentEditor() {
   const initial = useMemo(() => copy(getGameContent()), []);
   const [content, setContent] = useState(initial);
   const [artistId, setArtistId] = useState(initial.artists[0]?.id || '');
+  const [previewIndex, setPreviewIndex] = useState(0);
+  const [showCorrect, setShowCorrect] = useState(false);
+  const [loadVideoPreview, setLoadVideoPreview] = useState(false);
+  const [expandedPreview, setExpandedPreview] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
@@ -29,6 +33,11 @@ export function GameContentEditor() {
   const artist = content.artists[artistIndex];
   const coverKey = artist?.files?.singleCover ? 'singleCover' : 'albumCover';
   const questions = content.questions[artistId] || [];
+  const previewQuestion = questions[Math.min(previewIndex, Math.max(0, questions.length - 1))];
+  const previewCover = artist?.files?.singleCover || artist?.files?.albumCover;
+  const previewVideoSrc = artist?.video?.id
+    ? `https://www.youtube-nocookie.com/embed/${artist.video.id}?autoplay=0&playsinline=1`
+    : artist?.video?.playlistId ? `https://www.youtube-nocookie.com/embed/videoseries?list=${artist.video.playlistId}&autoplay=0` : '';
 
   function updateArtist(mutator) {
     setContent((current) => {
@@ -74,7 +83,7 @@ export function GameContentEditor() {
     <h2>Editar contenido del juego</h2>
     <p>Actualiza imágenes, reproductor y preguntas. El orden se mantiene tal como aparece aquí; usa las flechas para cambiarlo.</p>
     <label className="admin-select">Artista
-      <select value={artistId} onChange={(event) => setArtistId(event.target.value)}>
+      <select value={artistId} onChange={(event) => { setArtistId(event.target.value); setPreviewIndex(0); setLoadVideoPreview(false); }}>
         {content.artists.map((item) => <option key={item.id} value={item.id}>{item.level}. {item.name}</option>)}
       </select>
     </label>
@@ -94,6 +103,40 @@ export function GameContentEditor() {
       </label>
       <p className="admin-hint">Las imágenes deben estar en una URL pública HTTPS o existir ya en <code>public/images</code>. La carga de archivos desde el computador requiere configurar un servicio de almacenamiento.</p>
     </div>
+    {expandedPreview && <button type="button" className="content-preview-scrim" aria-label="Cerrar vista previa ampliada" onClick={() => setExpandedPreview(false)} />}
+    <section className={`content-live-preview${expandedPreview ? ' expanded' : ''}`} aria-label="Vista previa en vivo del juego" role={expandedPreview ? 'dialog' : undefined} aria-modal={expandedPreview || undefined} tabIndex={expandedPreview ? -1 : undefined} onKeyDown={(event) => { if (expandedPreview && event.key === 'Escape') setExpandedPreview(false); }}>
+      <div className="content-question-heading"><div><h3>Vista previa en vivo</h3><p>Así se verá una pregunta en la partida. Se actualiza mientras editas.</p></div>
+        <div className="content-preview-head-actions"><label>Pregunta
+            <select value={Math.min(previewIndex, Math.max(0, questions.length - 1))} onChange={(event) => setPreviewIndex(Number(event.target.value))}>
+              {questions.map((item, index) => <option key={item.id} value={index}>{index + 1}. {item.question || 'Pregunta sin enunciado'}</option>)}
+            </select>
+          </label>
+          <button className="secondary-btn" type="button" onClick={() => setExpandedPreview((value) => !value)}>{expandedPreview ? 'Cerrar vista previa' : 'Ampliar vista previa'}</button>
+        </div>
+      </div>
+      <div className="content-preview-game">
+        <aside className="artist-stage-card">
+          <div className="content-preview-artist-photo"><img src={artist.files.photo} alt={`Foto de ${artist.name}`} onError={(event) => { event.currentTarget.hidden = true; }} /></div>
+          {previewCover && <div className="content-preview-cover"><img src={previewCover} alt={`Portada de ${artist.featuredSingle || artist.albumTitle}`} onError={(event) => { event.currentTarget.hidden = true; }} /></div>}
+          <div className="artist-meta"><h2>{artist.name}</h2><p className="artist-origin">{artist.origin} • {artist.genre}</p><p className="artist-tagline">{artist.tagline}</p></div>
+        </aside>
+        <section className="question-panel">
+          <div className="question-header"><span className="q-counter">Desafío {previewIndex + 1} de {questions.length}</span><span className="q-no-timer">Vista docente</span></div>
+          {previewQuestion && <><div className="context-box"><div className="box-label">💡 Contexto</div><p>{previewQuestion.context || 'El contexto aparecerá aquí.'}</p></div>
+            <div className="question-box"><div className="box-label">❓ Pregunta directa</div><h3>{previewQuestion.question || 'El enunciado aparecerá aquí.'}</h3>
+              <div className="options-list">{previewQuestion.options.map((option, index) => <div className={`option-btn ${showCorrect && index === previewQuestion.correctIndex ? 'correct' : ''}`} key={index}><span className="opt-letter">{String.fromCharCode(65 + index)}</span><span>{option || `Alternativa ${String.fromCharCode(65 + index)}`}</span></div>)}</div>
+              <p className="q-feedback info">{previewQuestion.feedback || 'La retroalimentación aparecerá aquí.'}{previewQuestion.source?.url?.startsWith('https://') && <span> · <a href={previewQuestion.source.url} target="_blank" rel="noopener noreferrer">Fuente: {previewQuestion.source.title}</a></span>}</p>
+              <small className="content-preview-note">En la partida, las alternativas se mezclan automáticamente.</small>
+            </div>
+          </>}
+        </section>
+      </div>
+      <div className="content-preview-actions">
+        <label className="content-preview-toggle"><input type="checkbox" checked={showCorrect} onChange={(event) => setShowCorrect(event.target.checked)} /> Mostrar respuesta correcta</label>
+        {previewVideoSrc && <button className="secondary-btn" type="button" onClick={() => setLoadVideoPreview((value) => !value)}>{loadVideoPreview ? 'Ocultar video' : 'Probar video (sin reproducción automática)'}</button>}
+      </div>
+      {loadVideoPreview && previewVideoSrc && <iframe className="content-preview-video" src={previewVideoSrc} title={`Vista previa: ${artist.video.title}`} allow="encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />}
+    </section>
     <div className="content-question-heading"><h3>Preguntas ({questions.length})</h3><button className="secondary-btn" type="button" disabled={questions.length >= 20} onClick={addQuestion}>Añadir pregunta</button></div>
     <div className="content-editor-questions">
       {questions.map((question, index) => <fieldset className="content-editor-question" key={question.id}>
