@@ -103,6 +103,9 @@ export function Game({ role, initialProgress, student, debugLevel, enrollment, o
   const [infiniteMode, setInfiniteMode] = useState(false);
   const [infiniteStreak, setInfiniteStreak] = useState(0);
   const [saveError, setSaveError] = useState('');
+  const [leaderboard, setLeaderboard] = useState(null);
+  const [leaderboardError, setLeaderboardError] = useState('');
+  const [leaderboardLoading, setLeaderboardLoading] = useState(false);
 
   const artist = ARTISTS[currentIdx];
   const discovered = new Set(progress.discoveredIds);
@@ -130,6 +133,25 @@ export function Game({ role, initialProgress, student, debugLevel, enrollment, o
     pausedRef.current = false;
     setModal(null);
     setScreen('home');
+  }
+
+  async function showLeaderboard() {
+    soundEngine.stopTrack();
+    setLeaderboard(null);
+    setLeaderboardError('');
+    setLeaderboardLoading(true);
+    setScreen('leaderboard');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    try {
+      const result = await api('/api/student/leaderboard', 'GET', undefined, { signal: controller.signal });
+      setLeaderboard(result);
+    } catch {
+      setLeaderboardError('No se pudo cargar la clasificación. Comprueba la conexión e inténtalo otra vez.');
+    } finally {
+      clearTimeout(timeout);
+      setLeaderboardLoading(false);
+    }
   }
 
   function showPhase2Intro(levelArtist, earnedVisibility) {
@@ -306,7 +328,7 @@ export function Game({ role, initialProgress, student, debugLevel, enrollment, o
   }, [currentIdx]);
 
   useEffect(() => {
-    document.body.className = screen === 'home' || screen === 'gallery' ? 'theme-default' : artist.themeClass;
+    document.body.className = screen === 'home' || screen === 'gallery' || screen === 'leaderboard' ? 'theme-default' : artist.themeClass;
   }, [screen, artist.themeClass]);
 
   useEffect(() => {
@@ -333,7 +355,7 @@ export function Game({ role, initialProgress, student, debugLevel, enrollment, o
 
   const nextIdx = progress.checkpoint?.levelIdx ?? Math.min(progress.maxUnlockedIdx, ARTISTS.length - 1);
   const nextArtist = ARTISTS[nextIdx];
-  const hudVisible = screen !== 'home' && screen !== 'gallery';
+  const hudVisible = screen !== 'home' && screen !== 'gallery' && screen !== 'leaderboard';
 
   return <>
     <header id="top-bar" className={`top-bar ${hudVisible ? '' : 'hidden'}`}>
@@ -377,6 +399,9 @@ export function Game({ role, initialProgress, student, debugLevel, enrollment, o
           <button className="secondary-btn" type="button" onClick={() => { soundEngine.stopTrack(); setScreen('gallery'); }}>
             Artistas descubiertas ({discovered.size}/{ARTISTS.length})
           </button>
+          {role === 'student' && <button className="secondary-btn trophy-btn" type="button" onClick={showLeaderboard}>
+            🏆 Ver clasificación del curso
+          </button>}
           {progress.campaignCompleted && <button className="infinite-btn unlocked" type="button" onClick={() => {
               setInfiniteMode(true); setInfiniteStreak(0); startInfiniteSong(Math.floor(Math.random() * ARTISTS.length));
             }}>Modo infinito · récord {progress.bestInfiniteStreak}</button>}
@@ -425,6 +450,25 @@ export function Game({ role, initialProgress, student, debugLevel, enrollment, o
           </div>;
         })}</div>
       </div>}
+
+      {screen === 'leaderboard' && <section className="student-leaderboard-screen" aria-labelledby="student-leaderboard-title">
+        <div className="gallery-header">
+          <button className="secondary-btn" type="button" onClick={showHome}>⬅ Volver al menú</button>
+          <div><h2 id="student-leaderboard-title">🏆 Clasificación del curso</h2>
+            {leaderboard?.courseAlias && <p>{leaderboard.courseAlias} · solo se muestran alias.</p>}</div>
+        </div>
+        {leaderboardLoading && <p role="status">Cargando clasificación…</p>}
+        {leaderboardError && <div><p className="auth-error" role="alert">{leaderboardError}</p>
+          <button className="secondary-btn" type="button" onClick={showLeaderboard}>Reintentar</button></div>}
+        {leaderboard && (leaderboard.leaderboard.length ? <ol className="student-leaderboard-list">
+          {leaderboard.leaderboard.map((entry) => <li key={`${entry.rank}-${entry.alias}`} className={entry.isMe ? 'leaderboard-self' : ''}>
+            <span className="student-leaderboard-rank">{entry.rank}.</span>
+            <strong>{entry.alias}{entry.isMe ? ' (tú)' : ''}</strong>
+            <span>{entry.completedLevels}/{leaderboard.totalLevels} niveles</span>
+            <span>{entry.averageRhythmApproval === null ? '—' : `${entry.averageRhythmApproval}% ritmo`}</span>
+          </li>)}
+        </ol> : <p>Aún no hay cuentas con progreso guardado en este curso.</p>)}
+      </section>}
 
       {(screen === 'questions' || screen === 'rhythm') && <GameStage kind={screen} artist={artist}
         checkpoint={screen === 'questions' ? progressRef.current.checkpoint : null} runId={runId}

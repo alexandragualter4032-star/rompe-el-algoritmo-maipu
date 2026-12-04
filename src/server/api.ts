@@ -228,6 +228,39 @@ export async function handleApi(request: Request): Promise<Response> {
     return json({ progress });
   }
 
+  if (path === '/api/student/leaderboard' && method === 'GET') {
+    const current: any = await session(request, 'student');
+    if (!current?.student?.courseId) return json({ error: 'Inicia sesión para ver la clasificación de tu curso.' }, 401);
+    const now = Date.now();
+    const leaderboard = (await listStudents(current.student.courseId))
+      .filter((student) => !student.revokedAt && student.expiresAt > now && student.deleteAt > now)
+      .map((student) => {
+        const approvals = Object.values(student.progress.scores || {})
+          .map((score: any) => Number(score.approvalPct))
+          .filter((value) => Number.isFinite(value));
+        const candidate = student.username || student.label;
+        return {
+          id: student.id,
+          alias: hasOffensiveUsernameTerm(candidate) ? student.label : candidate,
+          completedLevels: student.progress.discoveredIds.length,
+          averageRhythmApproval: approvals.length
+            ? Math.round(approvals.reduce((sum, value) => sum + value, 0) / approvals.length)
+            : null,
+        };
+      })
+      .sort((a, b) => b.completedLevels - a.completedLevels
+        || (b.averageRhythmApproval ?? -1) - (a.averageRhythmApproval ?? -1)
+        || a.alias.localeCompare(b.alias, 'es'))
+      .map((student, index) => ({
+        rank: index + 1,
+        alias: student.alias,
+        completedLevels: student.completedLevels,
+        averageRhythmApproval: student.averageRhythmApproval,
+        isMe: student.id === current.student.id,
+      }));
+    return json({ courseAlias: current.student.courseAlias, totalLevels: ARTISTS.length, leaderboard });
+  }
+
   if (path.startsWith('/api/admin/')) {
     if (!(await session(request, 'admin'))) {
       return json({ error: 'Acceso de administración requerido.' }, 401);

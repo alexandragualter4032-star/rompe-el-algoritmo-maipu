@@ -21,14 +21,27 @@ export function App() {
   const [joinCode, setJoinCode] = useState('');
   const [password, setPassword] = useState('');
   const [credential, setCredential] = useState(null);
+  const [loading, setLoading] = useState(!staticDemo);
+  const [loadError, setLoadError] = useState('');
+  const [loadAttempt, setLoadAttempt] = useState(0);
 
   useEffect(() => {
     if (staticDemo) return;
-    api('/api/me').then((result) => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
+    setLoading(true);
+    setLoadError('');
+    api('/api/me', 'GET', undefined, { signal: controller.signal }).then((result) => {
       if (result.content) setGameContent(result.content);
       setAuth(result);
-    }).catch(() => setAuth({ role: 'guest' }));
-  }, []);
+    }).catch(() => {
+      setLoadError('El servidor tardó demasiado en comprobar la sesión. Prueba de nuevo o continúa como invitado.');
+    }).finally(() => {
+      clearTimeout(timeout);
+      setLoading(false);
+    });
+    return () => { clearTimeout(timeout); controller.abort(); };
+  }, [loadAttempt]);
 
   async function login(event) {
     event.preventDefault();
@@ -93,7 +106,19 @@ export function App() {
     setAuth({ role: 'guest' });
   }
 
-  if (!auth) return <main className="auth-screen"><p>Cargando juego…</p></main>;
+  if (!auth) {
+    if (loading) return <main className="auth-screen"><p role="status">Cargando juego…</p></main>;
+    return <main className="auth-screen"><div className="auth-card">
+      <div className="school-pill">🏫 Colegio Particular San Nicolás de Maipú • 7° Básico</div>
+      <h1 className="game-title">ROMPE EL ALGORITMO</h1>
+      <p className="auth-error" role="alert">{loadError}</p>
+      <div className="entry-actions">
+        <button className="primary-btn" type="button" onClick={() => setLoadAttempt((attempt) => attempt + 1)}>Reintentar</button>
+        <button className="secondary-btn" type="button" onClick={() => setAuth({ role: 'guest' })}>Continuar sin guardar</button>
+      </div>
+      <footer className="app-version" aria-label={`Versión ${appVersion}`}>Versión {appVersion}</footer>
+    </div></main>;
+  }
 
   if (auth.role === 'admin') {
     if (debugLevel !== null) return <Game key={`debug-${debugLevel}`} role="debug" debugLevel={debugLevel} onExit={() => setDebugLevel(null)} />;
