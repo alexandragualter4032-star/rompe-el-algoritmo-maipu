@@ -160,7 +160,7 @@ export function Game({ role, initialProgress, student, debugLevel, enrollment, o
       badge: `🎸 FASE 2 • ${levelArtist.name}`,
       title: 'Ahora juega con el ritmo',
       body: `<p>Ganaste <strong>${earnedVisibility} puntos de Visibilidad</strong>.</p>
-        <p>Pulsa <strong>A, S, K o L</strong> cuando una nota llegue a la zona de acierto. Las notas de este juego no siguen exactamente los golpes del audio.</p>
+        <p>Pulsa <strong>A, S, K o L</strong>, o usa las <strong>flechas</strong>, cuando una nota llegue a la zona de acierto. Desde el nivel 3 aparecen notas largas para mantener; desde el 5, algunas notas dobles para pulsar casi juntas. Las notas no siguen exactamente los golpes del audio.</p>
         <p>Meta de aprobación: <strong>${levelArtist.rhythm.minApprovalPct}%</strong>. Si fallas, puedes repetir esta fase.</p>`,
       buttonText: 'Comenzar ritmo',
       onClose: () => { setRunId((value) => value + 1); setScreen('rhythm'); },

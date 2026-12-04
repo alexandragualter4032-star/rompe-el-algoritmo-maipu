@@ -1465,6 +1465,13 @@ body {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
 }
 
+.rhythm-note.is-hold { display: block; padding: 0; background: transparent !important; box-shadow: none; border-radius: 0; }
+.hold-tail { position: absolute; top: 0; bottom: 0; left: 34%; width: 32%; opacity: 0.7; border-radius: 8px 8px 0 0; }
+.hold-head { position: absolute; right: 0; bottom: 0; left: 0; height: 36px; display: grid; place-items: center; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+.rhythm-note.is-held .hold-head { outline: 3px solid #fff; outline-offset: 2px; }
+.rhythm-note.is-chord { border: 2px solid rgba(255,255,255,.8); font-size: 0.82rem; }
+.rhythm-note.is-chord.chord-pressed { opacity: 0.45; }
+
 .lane-color-0 { background: #ff4d6d; color: #fff; }
 .lane-color-1 { background: #08d9d6; }
 .lane-color-2 { background: #ffe66d; }

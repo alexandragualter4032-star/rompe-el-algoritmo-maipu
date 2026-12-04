@@ -7,6 +7,8 @@ const LANES = [
   { key: 'k', label: 'K', hand: 'Der' },
   { key: 'l', label: 'L', hand: 'Der' },
 ];
+const ARROW_LANES = { ArrowLeft: 0, ArrowDown: 1, ArrowUp: 2, ArrowRight: 3 };
+const LANE_ARROWS = ['ArrowLeft', 'ArrowDown', 'ArrowUp', 'ArrowRight'];
 
 export class Phase2Controller {
   constructor({ container, artist, isPausedFn, onSuccess, onRetryNeeded }) {
@@ -21,6 +23,7 @@ export class Phase2Controller {
     this.hitWindowPx = 52; // Margen generoso para 12-13 años
 
     this.notes = [];
+    this.activeHolds = new Map();
     this.nextNoteId = 1;
     this.hits = 0;
     this.misses = 0;
@@ -37,13 +40,18 @@ export class Phase2Controller {
     this.lastTime = null;
     this.finished = false;
     this.countdownTimer = null;
+    this.lastSpawnWasChord = false;
 
     this.handleKeyDown = this.handleKeyDown.bind(this);
+    this.handleKeyUp = this.handleKeyUp.bind(this);
+    this.handleWindowBlur = this.handleWindowBlur.bind(this);
   }
 
   start() {
     this.render();
     window.addEventListener('keydown', this.handleKeyDown);
+    window.addEventListener('keyup', this.handleKeyUp);
+    window.addEventListener('blur', this.handleWindowBlur);
     this.startCountdown();
   }
 
@@ -79,7 +87,7 @@ export class Phase2Controller {
         </div>
 
         <div class="rhythm-board-wrap">
-          <p class="rhythm-controls-help" id="rhythm-instructions">Pulsa A, S, K o L en el teclado, o activa el botón de cada carril cuando la nota llegue a la línea.</p>
+          <p class="rhythm-controls-help" id="rhythm-instructions">Usa A, S, K, L o las flechas. ${this.artist.level >= 3 ? 'Mantén la tecla o el botón en notas largas hasta que pase la cola.' : ''} ${this.artist.level >= 5 ? 'En notas dobles, pulsa ambos carriles casi al mismo tiempo.' : ''}</p>
           <div id="rhythm-countdown" class="rhythm-countdown">3</div>
           <div id="rhythm-track" class="rhythm-track" style="height: ${this.trackHeight}px">
             <div class="hit-zone-bar" style="top: ${this.hitLineY - 22}px"></div>
@@ -90,7 +98,7 @@ export class Phase2Controller {
                   <div class="lane-notes" id="lane-notes-${i}"></div>
                   <button type="button" class="lane-receptor" data-lane="${i}"
                     aria-label="Carril ${lane.label}, lado ${lane.hand.toLowerCase()}; activar al llegar la nota"
-                    aria-describedby="rhythm-instructions" aria-keyshortcuts="${lane.label}">
+                    aria-describedby="rhythm-instructions" aria-keyshortcuts="${lane.label} ${LANE_ARROWS[i]}">
                     <span class="key-cap">${lane.label}</span>
                     <small>${lane.hand}</small>
                   </button>
@@ -114,9 +122,17 @@ export class Phase2Controller {
     );
 
     this.container.querySelectorAll('.lane-receptor').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const laneIdx = Number(btn.dataset.lane);
-        this.triggerLane(laneIdx);
+      const laneIdx = Number(btn.dataset.lane);
+      btn.addEventListener('pointerdown', (event) => {
+        event.preventDefault();
+        btn.setPointerCapture?.(event.pointerId);
+        this.pressLane(laneIdx, `pointer:${event.pointerId}`);
+      });
+      btn.addEventListener('pointerup', (event) => this.releaseLane(laneIdx, `pointer:${event.pointerId}`));
+      btn.addEventListener('pointercancel', (event) => this.releaseLane(laneIdx, `pointer:${event.pointerId}`));
+      btn.addEventListener('click', (event) => {
+        // Native keyboard activation has detail 0; pointer input was handled on pointerdown.
+        if (event.detail === 0 && !this.buttonKeyActive && !this.suppressButtonClick) this.pressLane(laneIdx, `button:${laneIdx}`);
       });
     });
   }
@@ -138,7 +154,7 @@ export class Phase2Controller {
         clearInterval(this.countdownTimer);
         this.countdownTimer = null;
         cdEl.classList.add('hidden');
-        this.setFeedback('¡Toca A - S - K - L al ritmo!', 'neutral');
+        this.setFeedback('¡Sigue las notas y cuida el pulso!', 'neutral');
         this.startLoop();
       }
     }, 850);
@@ -176,15 +192,18 @@ export class Phase2Controller {
     for (let i = this.notes.length - 1; i >= 0; i--) {
       const note = this.notes[i];
       note.y += speed * dtSec;
-      note.el.style.transform = `translateY(${Math.round(note.y)}px)`;
+      for (const item of note.elements) {
+        const offset = note.kind === 'hold' ? note.y - note.holdLength : note.y;
+        item.el.style.transform = `translateY(${Math.round(offset)}px)`;
+      }
 
-      if (note.y > this.hitLineY + this.hitWindowPx + 18) {
-        note.el.remove();
-        this.notes.splice(i, 1);
-        this.misses += 1;
-        this.combo = 0;
-        this.setFeedback('Nota perdida', 'bad');
-        this.updateHud();
+      if (note.kind === 'hold' && note.activeHold && note.y - note.holdLength >= this.hitLineY) {
+        this.completeNote(note, note.activeHold.headDistance);
+        continue;
+      }
+
+      if (note.y > this.hitLineY + this.hitWindowPx + 18 && !note.activeHold && !note.chordTimer) {
+        this.failNote(note, note.kind === 'hold' ? 'Mantén la nota hasta el final' : 'Nota perdida');
       }
     }
 
@@ -198,34 +217,95 @@ export class Phase2Controller {
   }
 
   spawnNote() {
-    const laneIdx = Math.floor(Math.random() * LANES.length);
-    const laneContainer = this.container.querySelector(`#lane-notes-${laneIdx}`);
-    if (!laneContainer) return;
+    const level = this.artist.level;
+    const holdChance = level >= 3 ? (level >= 9 ? 0.16 : 0.12) : 0;
+    const chordChance = level >= 5 ? (level >= 9 ? 0.14 : 0.08) : 0;
+    const roll = Math.random();
+    const kind = chordChance && roll < chordChance && !this.lastSpawnWasChord
+      ? 'chord'
+      : holdChance && roll < chordChance + holdChance ? 'hold' : 'tap';
+    this.lastSpawnWasChord = kind === 'chord';
 
-    const el = document.createElement('div');
-    el.className = `rhythm-note lane-color-${laneIdx}`;
-    el.textContent = LANES[laneIdx].label;
-    laneContainer.appendChild(el);
-
-    this.notes.push({
+    const firstLane = kind === 'chord' ? Math.floor(Math.random() * 2) : Math.floor(Math.random() * LANES.length);
+    const lanes = kind === 'chord' ? [firstLane, 2 + Math.floor(Math.random() * 2)] : [firstLane];
+    const labels = lanes.map((laneIdx) => LANES[laneIdx].label);
+    const holdLength = kind === 'hold'
+      ? Math.round(this.artist.rhythm.speedPxPerSec * (level >= 9 ? 0.68 : 0.54))
+      : 0;
+    const note = {
       id: this.nextNoteId++,
-      lane: laneIdx,
+      lane: firstLane,
+      lanes,
+      kind,
       y: -36,
-      el,
-    });
+      holdLength,
+      elements: [],
+      pressedLanes: new Set(),
+      chordTimer: null,
+      activeHold: null,
+    };
+
+    for (const laneIdx of lanes) {
+      const laneContainer = this.container.querySelector(`#lane-notes-${laneIdx}`);
+      if (!laneContainer) continue;
+      const el = document.createElement('div');
+      el.className = `rhythm-note lane-color-${laneIdx}${kind === 'hold' ? ' is-hold' : ''}${kind === 'chord' ? ' is-chord' : ''}`;
+      if (kind === 'hold') {
+        el.innerHTML = `<span class="hold-tail lane-color-${laneIdx}"></span><span class="hold-head lane-color-${laneIdx}">${labels[0]} ↓</span>`;
+        el.style.height = `${holdLength + 36}px`;
+      } else {
+        el.textContent = kind === 'chord' ? labels.join(' + ') : labels[0];
+      }
+      laneContainer.appendChild(el);
+      note.elements.push({ lane: laneIdx, el });
+    }
+    if (note.elements.length === lanes.length) this.notes.push(note);
+    else note.elements.forEach(({ el }) => el.remove());
   }
 
   handleKeyDown(e) {
-    if (this.isPausedFn() || this.finished || this.countdownSec >= 0) return;
+    if (e.repeat || this.isPausedFn() || this.finished || this.countdownSec >= 0) return;
+    if ((e.key === 'Enter' || e.code === 'Space') && e.target instanceof Element) {
+      const button = e.target.closest('.lane-receptor');
+      if (button) {
+        e.preventDefault();
+        const laneIdx = Number(button.dataset.lane);
+        this.buttonKeyActive = `button:${laneIdx}`;
+        this.pressLane(laneIdx, this.buttonKeyActive);
+        return;
+      }
+    }
     const key = e.key.toLowerCase();
-    const laneIdx = LANES.findIndex((l) => l.key === key);
+    const laneIdx = Object.hasOwn(ARROW_LANES, e.key)
+      ? ARROW_LANES[e.key]
+      : LANES.findIndex((l) => l.key === key);
     if (laneIdx !== -1) {
       e.preventDefault();
-      this.triggerLane(laneIdx);
+      this.pressLane(laneIdx, `key:${e.code || key}`);
     }
   }
 
+  handleKeyUp(e) {
+    if ((e.key === 'Enter' || e.code === 'Space') && this.buttonKeyActive) {
+      const laneIdx = Number(this.buttonKeyActive.split(':')[1]);
+      this.releaseLane(laneIdx, this.buttonKeyActive);
+      this.buttonKeyActive = null;
+      this.suppressButtonClick = true;
+      setTimeout(() => { this.suppressButtonClick = false; }, 0);
+      return;
+    }
+    const key = e.key.toLowerCase();
+    const laneIdx = Object.hasOwn(ARROW_LANES, e.key)
+      ? ARROW_LANES[e.key]
+      : LANES.findIndex((lane) => lane.key === key);
+    if (laneIdx !== -1) this.releaseLane(laneIdx, `key:${e.code || key}`);
+  }
+
   triggerLane(laneIdx) {
+    this.pressLane(laneIdx, `button:${laneIdx}`);
+  }
+
+  pressLane(laneIdx, source) {
     if (this.isPausedFn() || this.finished || this.countdownSec >= 0) return;
 
     const laneEl = this.container.querySelector(`.lane[data-lane="${laneIdx}"]`);
@@ -236,7 +316,7 @@ export class Phase2Controller {
     let bestDist = Infinity;
     for (let i = 0; i < this.notes.length; i++) {
       const n = this.notes[i];
-      if (n.lane !== laneIdx) continue;
+      if (!n.lanes.includes(laneIdx) || n.pressedLanes.has(laneIdx)) continue;
       const dist = Math.abs(n.y - this.hitLineY);
       if (dist <= this.hitWindowPx && dist < bestDist) {
         bestDist = dist;
@@ -246,20 +326,40 @@ export class Phase2Controller {
 
     if (bestIdx !== -1) {
       const hitNote = this.notes[bestIdx];
-      hitNote.el.remove();
-      this.notes.splice(bestIdx, 1);
+      if (hitNote.kind === 'hold') {
+        if (hitNote.activeHold) return;
+        hitNote.activeHold = { source, lane: laneIdx, headDistance: bestDist };
+        this.activeHolds.set(source, hitNote);
+        hitNote.elements.forEach(({ el }) => el.classList.add('is-held'));
+        receptor?.classList.add('hit-flash');
+        this.setFeedback('¡Bien! Mantén la tecla hasta que pase la cola', 'good');
+        return;
+      }
 
-      this.hits += 1;
-      this.combo += 1;
-      this.maxCombo = Math.max(this.maxCombo, this.combo);
-      this.score += 100 + this.combo * 10;
+      if (hitNote.kind === 'chord') {
+        hitNote.pressedLanes.add(laneIdx);
+        hitNote.elements.find((item) => item.lane === laneIdx)?.el.classList.add('chord-pressed');
+        if (hitNote.pressedLanes.size === 1) {
+          const expireChord = () => {
+            if (this.isPausedFn()) {
+              hitNote.chordTimer = setTimeout(expireChord, 100);
+              return;
+            }
+            this.failNote(hitNote, 'Las notas dobles deben tocarse casi juntas');
+          };
+          hitNote.chordTimer = setTimeout(expireChord, 180);
+          this.setFeedback(`Sigue con ${LANES[hitNote.lanes.find((lane) => lane !== laneIdx)].label}`, 'neutral');
+          return;
+        }
+        this.completeNote(hitNote, bestDist);
+        receptor?.classList.add('hit-flash');
+        setTimeout(() => receptor?.classList.remove('hit-flash'), 140);
+        return;
+      }
 
-      soundEngine.playSfx('hit');
+      this.completeNote(hitNote, bestDist);
       receptor?.classList.add('hit-flash');
       setTimeout(() => receptor?.classList.remove('hit-flash'), 140);
-
-      this.setFeedback(bestDist < 22 ? '🔥 ¡PERFECTO!' : '✨ ¡BIEN!', 'good');
-      this.updateHud();
     } else {
       // Penalización anti-machaqueo por tocar a destiempo
       this.falsePresses += 1;
@@ -277,6 +377,52 @@ export class Phase2Controller {
       this.setFeedback('❌ ¡A destiempo! Solo toca cuando haya nota', 'bad');
       this.updateHud();
     }
+  }
+
+  releaseLane(laneIdx, source) {
+    const note = this.activeHolds.get(source);
+    if (!note || note.activeHold?.lane !== laneIdx || note.activeHold?.source !== source) return;
+    if (note.y - note.holdLength >= this.hitLineY) {
+      this.completeNote(note, note.activeHold.headDistance);
+      return;
+    }
+    this.activeHolds.delete(source);
+    this.failNote(note, 'Soltaste antes de que terminara la nota');
+  }
+
+  handleWindowBlur() {
+    for (const [source, note] of this.activeHolds) {
+      this.releaseLane(note.activeHold.lane, source);
+    }
+  }
+
+  completeNote(note, distance) {
+    if (!this.notes.includes(note)) return;
+    if (note.chordTimer) clearTimeout(note.chordTimer);
+    if (note.activeHold) this.activeHolds.delete(note.activeHold.source);
+    note.elements.forEach(({ el }) => el.remove());
+    this.notes.splice(this.notes.indexOf(note), 1);
+    const count = note.kind === 'chord' ? 2 : 1;
+    this.hits += count;
+    this.combo += count;
+    this.maxCombo = Math.max(this.maxCombo, this.combo);
+    this.score += 100 * count + this.combo * 10;
+    soundEngine.playSfx('hit');
+    this.setFeedback(note.kind === 'hold' ? '🎵 ¡Buen sostén!' : distance < 22 ? '🔥 ¡PERFECTO!' : '✨ ¡BIEN!', 'good');
+    this.updateHud();
+  }
+
+  failNote(note, message) {
+    if (!this.notes.includes(note)) return;
+    if (note.chordTimer) clearTimeout(note.chordTimer);
+    if (note.activeHold) this.activeHolds.delete(note.activeHold.source);
+    note.elements.forEach(({ el }) => el.remove());
+    this.notes.splice(this.notes.indexOf(note), 1);
+    this.misses += 1;
+    this.combo = 0;
+    soundEngine.playSfx('miss');
+    this.setFeedback(message, 'bad');
+    this.updateHud();
   }
 
   getApprovalPct() {
@@ -344,6 +490,8 @@ export class Phase2Controller {
 
   cleanupListeners() {
     window.removeEventListener('keydown', this.handleKeyDown);
+    window.removeEventListener('keyup', this.handleKeyUp);
+    window.removeEventListener('blur', this.handleWindowBlur);
     if (this.countdownTimer) {
       clearInterval(this.countdownTimer);
       this.countdownTimer = null;
@@ -352,6 +500,10 @@ export class Phase2Controller {
       cancelAnimationFrame(this.rafId);
       this.rafId = null;
     }
+    for (const note of this.notes) {
+      if (note.chordTimer) clearTimeout(note.chordTimer);
+    }
+    this.activeHolds.clear();
   }
 
   destroy() {
