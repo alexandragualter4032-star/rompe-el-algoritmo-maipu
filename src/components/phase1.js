@@ -34,19 +34,16 @@ export class Phase1Controller {
     this.onComplete = onComplete;
     this.onProgress = onProgress;
 
-    this.questions = [...(getGameContent().questions[artist.id] || [])];
-    this.optionOrders = this.questions.map((question) => {
-      const order = question.options.map((_, index) => index);
-      for (let index = order.length - 1; index > 0; index -= 1) {
-        const swap = Math.floor(Math.random() * (index + 1));
-        [order[index], order[swap]] = [order[swap], order[index]];
-      }
-      return order;
-    });
+    this.baseQuestions = [...(getGameContent().questions[artist.id] || [])];
+    this.questions = [...this.baseQuestions];
+    this.optionOrders = this.questions.map((question) => this.shuffleOrder(question.options.length));
 
     this.qIndex = Math.min(this.questions.length, Math.max(0, checkpoint?.questionIndex || 0));
-    this.visibility = Math.max(0, checkpoint?.visibility || 0);
     this.visibilityGoal = 350;
+    this.minVisibilityToPass = 200;
+    this.visibility = Math.min(this.visibilityGoal, Math.max(0, checkpoint?.visibility || 0));
+    this.failedQueue = [];
+    this.retryCountById = new Map();
 
     // Estado por pregunta
     this.attemptsUsed = 0;
@@ -75,10 +72,10 @@ export class Phase1Controller {
       artist: this.artist,
       isPausedFn: this.isPausedFn,
       onShowFactModal: (fact, onClose) => {
-        this.addVisibility(35);
+        const gained = this.addVisibility(35);
         this.onShowModal({
           badge: `✨ Dato sobre ${this.artist.name}`,
-          title: '¡Atrapaste el rostro luminoso! (+35 Visibilidad)',
+          title: gained > 0 ? `¡Atrapaste el rostro luminoso! (+${gained} Visibilidad)` : '¡Atrapaste el rostro luminoso! (Visibilidad al máximo)',
           body: `<p class="fact-text">${fact}</p>`,
           buttonText: '¡Genial, seguir jugando!',
           onClose,
@@ -103,14 +100,63 @@ export class Phase1Controller {
     }, 1000);
   }
 
+  shuffleOrder(length) {
+    const order = Array.from({ length }, (_, index) => index);
+    for (let index = order.length - 1; index > 0; index -= 1) {
+      const swap = Math.floor(Math.random() * (index + 1));
+      [order[index], order[swap]] = [order[swap], order[index]];
+    }
+    return order;
+  }
+
   addVisibility(amount) {
-    this.visibility += amount;
+    const prev = this.visibility;
+    this.visibility = Math.min(this.visibilityGoal, Math.max(0, prev + amount));
     this.onVisibilityChange(this.visibility, this.visibilityGoal);
+    return this.visibility - prev;
   }
 
   render() {
     const q = this.questions[this.qIndex];
     if (!q) {
+      if (this.failedQueue.length > 0) {
+        const toRetry = this.failedQueue.splice(0, this.failedQueue.length);
+        toRetry.forEach((item) => {
+          this.questions.push({ ...item, isRetry: true });
+          this.optionOrders.push(this.shuffleOrder(item.options.length));
+        });
+        if (this.visibility < this.minVisibilityToPass) {
+          this.onShowModal({
+            badge: '⚠️ META DE VISIBILIDAD',
+            title: `Necesitas ${this.minVisibilityToPass} puntos para avanzar`,
+            body: `<p>Tienes <strong>${this.visibility} puntos de Visibilidad</strong> y necesitas al menos <strong>${this.minVisibilityToPass}</strong> para pasar a la Fase 2.</p><p>Reintenta las preguntas que fallaste para sumar los puntos que faltan.</p>`,
+            buttonText: 'Reintentar preguntas',
+            onClose: () => this.render(),
+          });
+          return;
+        }
+        this.render();
+        return;
+      }
+
+      if (this.visibility < this.minVisibilityToPass) {
+        this.onShowModal({
+          badge: '⚠️ META DE VISIBILIDAD',
+          title: `Necesitas ${this.minVisibilityToPass} puntos para avanzar`,
+          body: `<p>Alcanzaste <strong>${this.visibility} puntos de Visibilidad</strong>, pero necesitas un mínimo de <strong>${this.minVisibilityToPass}</strong> para pasar a la Fase 2.</p><p>Intenta nuevamente el cuestionario de ${escapeHtml(this.artist.name)}.</p>`,
+          buttonText: 'Reintentar Fase 1',
+          onClose: () => {
+            this.questions = [...this.baseQuestions];
+            this.optionOrders = this.questions.map((question) => this.shuffleOrder(question.options.length));
+            this.qIndex = 0;
+            this.failedQueue = [];
+            this.retryCountById.clear();
+            this.render();
+          },
+        });
+        return;
+      }
+
       this.finishPhase();
       return;
     }
@@ -151,7 +197,7 @@ export class Phase1Controller {
         <section class="question-panel">
           ${maipuBanner}
           <div class="question-header">
-            <span class="q-counter">Desafío ${this.qIndex + 1} de ${this.questions.length}</span>
+            <span class="q-counter">Desafío ${this.qIndex + 1} de ${this.questions.length}${q.isRetry ? ' (Reintento)' : ''}</span>
             <span class="q-no-timer">🕊️ Sin límite de tiempo — lee con calma</span>
           </div>
 
@@ -240,15 +286,15 @@ export class Phase1Controller {
       btn.classList.add('correct');
       soundEngine.playSfx('correct');
 
-      let pts = this.attemptsUsed === 0 ? 100 : 70;
-      if (this.shieldConsumed) pts = Math.min(pts, 70);
+      let pts = this.attemptsUsed === 0 ? 70 : 40;
+      if (this.shieldConsumed) pts = Math.min(pts, 40);
       if (this.doublePointsActive) pts *= 2;
 
       this.answeredIds.add(q.id);
-      this.addVisibility(pts);
+      const gained = this.addVisibility(pts);
 
       feedbackEl.className = 'q-feedback success';
-      feedbackEl.innerHTML = `✅ ${escapeHtml(q.feedback)}${this.sourceMarkup(q)} <strong>(+${pts} Visibilidad)</strong>`;
+      feedbackEl.innerHTML = `✅ ${escapeHtml(q.feedback)}${this.sourceMarkup(q)} <strong>(+${gained} Visibilidad)</strong>`;
       feedbackEl.classList.remove('hidden');
 
       setTimeout(() => this.advanceQuestion(), 1450);
@@ -266,10 +312,9 @@ export class Phase1Controller {
         this.updateWildcardButtons();
       } else if (this.attemptsUsed === 0) {
         this.attemptsUsed = 1;
+        const lost = Math.abs(this.addVisibility(-20));
         feedbackEl.className = 'q-feedback retry';
-        feedbackEl.textContent = this.shieldActive
-          ? '🛡️ ¡Escudo usado! ¡Casi! Inténtalo de nuevo con las opciones restantes.'
-          : '😅 ¡Casi! Inténtalo de nuevo (segunda oportunidad).';
+        feedbackEl.innerHTML = `${this.shieldActive ? '🛡️ ¡Escudo usado! ¡Casi! ' : '😅 ¡Casi! '}Inténtalo de nuevo (segunda oportunidad). <strong>(-${lost} Visibilidad)</strong>`;
         feedbackEl.classList.remove('hidden');
         this.updateWildcardButtons();
       } else {
@@ -278,12 +323,17 @@ export class Phase1Controller {
         const correctBtn = this.container.querySelector(`.option-btn[data-index="${q.correctIndex}"]`);
         if (correctBtn) correctBtn.classList.add('correct');
 
-        const effortPts = this.shieldActive ? 70 : 45;
-        this.answeredIds.add(q.id);
-        this.addVisibility(effortPts);
+        const lost = Math.abs(this.addVisibility(-30));
+        const retries = this.retryCountById.get(q.id) || 0;
+        if (retries < 2) {
+          this.retryCountById.set(q.id, retries + 1);
+          this.failedQueue.push(q);
+        } else {
+          this.answeredIds.add(q.id);
+        }
 
         feedbackEl.className = 'q-feedback info';
-        feedbackEl.innerHTML = `💡 Respuesta correcta marcada arriba. ${escapeHtml(q.feedback)}${this.sourceMarkup(q)} <strong>(+${effortPts} Visibilidad por aprender)</strong>`;
+        feedbackEl.innerHTML = `💡 Respuesta correcta marcada arriba. ${escapeHtml(q.feedback)}${this.sourceMarkup(q)} <strong>(-${lost} Visibilidad)</strong>`;
         feedbackEl.classList.remove('hidden');
 
         setTimeout(() => this.advanceQuestion(), 2100);

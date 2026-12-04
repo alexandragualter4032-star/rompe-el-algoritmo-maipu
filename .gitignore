@@ -4,5 +4,4 @@ dist/
 .env*
 .vercel/
 supabase/.temp/
-
-.vercel
+.agents/
