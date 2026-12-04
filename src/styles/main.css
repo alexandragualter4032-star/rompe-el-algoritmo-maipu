@@ -709,6 +709,7 @@ body {
 .auth-card .game-subtitle { margin-bottom: 1.2rem; }
 .auth-card > .secondary-btn { margin-top: 1rem; }
 .auth-card h2 { margin: 0.8rem 0; }
+.app-version { margin-top: 1.5rem; color: #a29b90; font-size: 0.72rem; letter-spacing: 0.08em; text-align: center; }
 .credential-reveal {
   margin: 1rem auto;
   padding: 1rem;

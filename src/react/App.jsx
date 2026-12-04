@@ -6,6 +6,7 @@ import { hasOffensiveUsernameTerm } from '../shared/usernames.js';
 import { setGameContent } from '../data/contentStore.js';
 
 const staticDemo = import.meta.env.VITE_STATIC_DEMO === 'true';
+const appVersion = __APP_VERSION__;
 
 export function App() {
   const [auth, setAuth] = useState(staticDemo ? { role: 'guest' } : null);
@@ -113,6 +114,9 @@ export function App() {
     <h1 className="game-title">ROMPE EL ALGORITMO</h1>
     <p className="game-subtitle">Romper el algoritmo es salir de las recomendaciones de siempre: descubre artistas, escucha su música y conoce sus historias.</p>
     {children}
+    <footer className="app-version" aria-label={`Versión ${appVersion}`}>
+      Versión {appVersion}
+    </footer>
   </div></main>;
 
   if (staticDemo) return showAuthCard(<>
